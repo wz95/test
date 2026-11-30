@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="description" content="新的一年又到了，愿您岁岁平安、时时欢喜。">
+<meta property="og:title" content="致妈妈 · 新年贺卡">
+<meta property="og:description" content="新的一年又到了，愿您岁岁平安、时时欢喜。">
+<meta itemprop="name" content="致妈妈 · 新年贺卡">
+<meta itemprop="description" content="新的一年又到了，愿您岁岁平安、时时欢喜。">
+<meta property="og:image" content="https://test.wengzhe.cn/blessing-test/h5/8962fba4440f46da.jpg">
+<meta itemprop="image" content="https://test.wengzhe.cn/blessing-test/h5/8962fba4440f46da.jpg">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>致妈妈 · 新年贺卡</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255,214,120,.26), transparent 55%),
+    radial-gradient(90% 60% at 88% 108%, rgba(214,60,72,.5), transparent 60%),
+    linear-gradient(168deg,#A81220 0%,#7E0E1A 55%,#5C0A14 100%);
+  color:#FFF3DC;
+  min-height:100svh;
+  overflow-x:hidden;
+}
+/* 背景祥云装饰 */
+.cloud{position:fixed;pointer-events:none;color:#F2D69A;z-index:0}
+.c1{width:250px;top:6%;left:-80px;opacity:.14;transform:rotate(-8deg)}
+.c2{width:190px;bottom:9%;right:-60px;opacity:.12;transform:rotate(12deg)}
+.c3{width:140px;top:40%;right:-40px;opacity:.09;transform:rotate(15deg)}
+.cloud svg{width:100%;height:auto;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+.card{
+  position:relative;z-index:2;
+  max-width:470px;margin:0 auto;
+  padding:66px 26px 40px;
+  text-align:center;
+}
+/* 灯笼（装饰层，不拦截点击） */
+.lantern{position:absolute;top:-46px;width:62px;pointer-events:none;transform-origin:top center;animation:swing 4.2s ease-in-out infinite}
+.l1{left:4px}
+.l2{right:4px;animation-delay:-2.1s}
+.lantern svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 12px rgba(30,0,0,.4))}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+.top-badge{display:inline-flex;align-items:center;gap:11px;margin-bottom:22px}
+.badge-line{width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(242,214,154,.85))}
+.badge-line.r{background:linear-gradient(270deg,transparent,rgba(242,214,154,.85))}
+.top-badge span{color:#F2D69A;font-size:12px;letter-spacing:5px;font-weight:600}
+
+.photo{position:relative;margin:0 auto 28px;max-width:352px}
+.frame{
+  border-radius:26px;padding:9px;
+  background:linear-gradient(160deg,rgba(255,236,190,.96),rgba(214,166,76,.96) 52%,rgba(255,236,190,.96));
+  box-shadow:0 22px 44px rgba(48,4,10,.5), inset 0 1px 0 rgba(255,244,210,.65);
+}
+.frame-inner{
+  position:relative;width:100%;max-width:100%;aspect-ratio:4/5;
+  border-radius:18px;overflow:hidden;
+  background:
+    radial-gradient(120% 95% at 50% 0%, rgba(255,209,112,.3), transparent 58%),
+    linear-gradient(170deg,#C21A2E 0%,#8E0F1C 56%,#680913 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.frame-inner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(from 6deg at 50% 46%, rgba(255,216,122,.11) 0deg 6deg, transparent 6deg 15deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 46%, transparent 0 24%, #000 62% 100%);
+  mask-image:radial-gradient(circle at 50% 46%, transparent 0 24%, #000 62% 100%);
+}
+.fu{
+  position:relative;z-index:2;margin-top:6px;
+  font-family:'KaiTi','STKaiti','Kai','FZKaiTi','SimSun','PingFang SC',serif;
+  font-size:clamp(112px,29vw,158px);font-weight:900;line-height:1;
+  background:linear-gradient(180deg,#FFF3CD 0%,#F8D67E 40%,#DFA940 68%,#FFE9AE 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 10px rgba(80,8,14,.45));
+}
+.fu-sub{
+  position:relative;z-index:2;margin-top:clamp(12px,2.6vw,18px);
+  color:#F6D98C;font-size:clamp(13px,3.4vw,16px);
+  letter-spacing:9px;text-indent:9px;font-weight:600;
+}
+.fu-cloud{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:118px;height:auto;color:rgba(255,224,150,.16);pointer-events:none;z-index:1}
+.fu-spark{position:absolute;color:rgba(255,226,158,.24);pointer-events:none;z-index:1}
+.fu-s1{width:34px;left:11px;top:13%;transform:rotate(-16deg)}
+.fu-s2{width:26px;right:12px;bottom:16%;transform:rotate(20deg)}
+/* 照片角落梅花装饰 */
+.flower{position:absolute;width:46px;height:46px;color:#E85D5A;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(60,5,10,.4))}
+.fl-tl{left:-16px;top:-16px;transform:rotate(-14deg)}
+.fl-br{right:-16px;bottom:-14px;transform:rotate(18deg)}
+.flower svg{width:100%;height:100%;display:block}
+
+.title{
+  font-size:clamp(42px,9vw,56px);font-weight:900;letter-spacing:.14em;text-indent:.14em;
+  background:linear-gradient(180deg,#FFEFC2 0%,#F6CF7B 38%,#E2AF4A 66%,#FFE9B2 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(90,20,0,.45));
+}
+.sub{color:#F2D69A;font-size:13px;letter-spacing:6px;margin-top:10px;font-weight:500;opacity:.92}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0}
+.divider::before,.divider::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,rgba(242,214,154,.75))}
+.divider::after{background:linear-gradient(270deg,transparent,rgba(242,214,154,.75))}
+.divider svg{width:20px;height:20px;color:#F2D69A}
+
+.wish{
+  background:linear-gradient(180deg,rgba(255,246,225,.11),rgba(255,246,225,.05));
+  border:1px solid rgba(242,214,154,.35);
+  border-radius:20px;
+  padding:28px 24px 26px;
+  text-align:left;
+  box-shadow:0 14px 30px rgba(40,3,8,.3);
+}
+.wish p{font-size:15px;line-height:2.05;letter-spacing:.03em;color:#FFEFD6}
+.wish .greet{font-size:17.5px;font-weight:700;color:#FFE6AE;margin-bottom:12px}
+.wish .end{margin-top:16px;font-weight:700;color:#FFE6AE;font-size:15.5px}
+
+.heart{margin:24px auto 16px;width:34px;height:34px;color:#F2D69A;animation:beat 1.7s ease-in-out infinite}
+.heart svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 5px rgba(90,20,0,.4))}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}36%{transform:scale(1.07)}}
+
+.sign{font-size:14px;color:#EFD9A8;letter-spacing:2px}
+.sign b{color:#FFE6AE;font-weight:700}
+
+.foot{position:relative;z-index:2;text-align:center;padding:2px 20px 28px;font-size:11px;color:rgba(255,228,180,.5);letter-spacing:2px}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(22px);animation:rise .85s cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.2s}.d3{animation-delay:.38s}.d4{animation-delay:.52s}.d5{animation-delay:.66s}.d6{animation-delay:.8s}.d7{animation-delay:.94s}
+
+@media (prefers-reduced-motion:reduce){
+  .lantern,.heart{animation:none}
+  .reveal{opacity:1;transform:none;animation:none}
+}
+@media (max-width:380px){
+  .card{padding-left:18px;padding-right:18px}
+  .wish{padding-left:20px;padding-right:20px}
+  .wish p{font-size:14px}
+  .photo{max-width:320px}
+}
+</style>
+</head>
+<body>
+
+<!-- 背景祥云装饰 -->
+<svg class="cloud c1" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="46" r="20" fill="currentColor"/><circle cx="70" cy="38" r="24" fill="currentColor"/><circle cx="95" cy="48" r="16" fill="currentColor"/><rect x="22" y="46" width="88" height="20" rx="10" fill="currentColor"/></svg>
+<svg class="cloud c2" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="46" r="20" fill="currentColor"/><circle cx="70" cy="38" r="24" fill="currentColor"/><circle cx="95" cy="48" r="16" fill="currentColor"/><rect x="22" y="46" width="88" height="20" rx="10" fill="currentColor"/></svg>
+<svg class="cloud c3" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="46" r="20" fill="currentColor"/><circle cx="70" cy="38" r="24" fill="currentColor"/><circle cx="95" cy="48" r="16" fill="currentColor"/><rect x="22" y="46" width="88" height="20" rx="10" fill="currentColor"/></svg>
+
+<!-- 金箔粒子层 -->
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="card">
+
+  <!-- 两侧灯笼 -->
+  <div class="lantern l1" aria-hidden="true">
+    <svg viewBox="0 0 64 122" fill="none">
+      <line x1="32" y1="2" x2="32" y2="14" stroke="#E8B84B" stroke-width="2"/>
+      <rect x="24" y="12" width="16" height="9" rx="2" fill="#E8B84B"/>
+      <rect x="12" y="21" width="40" height="8" rx="3" fill="#C99A3F"/>
+      <rect x="17" y="27" width="30" height="72" rx="15" fill="url(#lg1)"/>
+      <rect x="17" y="46" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="17" y="64" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="17" y="82" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="12" y="99" width="40" height="8" rx="3" fill="#C99A3F"/>
+      <line x1="32" y1="107" x2="32" y2="117" stroke="#E8B84B" stroke-width="2"/>
+      <circle cx="32" cy="119" r="3" fill="#E8B84B"/>
+      <defs><radialGradient id="lg1" cx="36%" cy="30%"><stop offset="0%" stop-color="#FF5A45"/><stop offset="55%" stop-color="#D81F2E"/><stop offset="100%" stop-color="#8F0D1A"/></radialGradient></defs>
+    </svg>
+  </div>
+  <div class="lantern l2" aria-hidden="true">
+    <svg viewBox="0 0 64 122" fill="none">
+      <line x1="32" y1="2" x2="32" y2="14" stroke="#E8B84B" stroke-width="2"/>
+      <rect x="24" y="12" width="16" height="9" rx="2" fill="#E8B84B"/>
+      <rect x="12" y="21" width="40" height="8" rx="3" fill="#C99A3F"/>
+      <rect x="17" y="27" width="30" height="72" rx="15" fill="url(#lg2)"/>
+      <rect x="17" y="46" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="17" y="64" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="17" y="82" width="30" height="3" fill="rgba(232,184,75,.62)"/>
+      <rect x="12" y="99" width="40" height="8" rx="3" fill="#C99A3F"/>
+      <line x1="32" y1="107" x2="32" y2="117" stroke="#E8B84B" stroke-width="2"/>
+      <circle cx="32" cy="119" r="3" fill="#E8B84B"/>
+      <defs><radialGradient id="lg2" cx="36%" cy="30%"><stop offset="0%" stop-color="#FF5A45"/><stop offset="55%" stop-color="#D81F2E"/><stop offset="100%" stop-color="#8F0D1A"/></radialGradient></defs>
+    </svg>
+  </div>
+
+  <div class="top-badge reveal d1">
+    <span class="badge-line"></span><span>新春 · 阖家安康</span><span class="badge-line r"></span>
+  </div>
+
+  <div class="photo reveal d2">
+        <div class="frame">
+      <div class="frame-inner">
+        <svg class="fu-cloud" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="46" r="20" fill="currentColor"/><circle cx="70" cy="38" r="24" fill="currentColor"/><circle cx="95" cy="48" r="16" fill="currentColor"/><rect x="22" y="46" width="88" height="20" rx="10" fill="currentColor"/></svg>
+        <svg class="fu-spark fu-s1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1 8 3 11 9 13-6 2-8 5-9 13-1-8-3-11-9-13 6-2 8-5 9-13z" fill="currentColor"/></svg>
+        <svg class="fu-spark fu-s2" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1 8 3 11 9 13-6 2-8 5-9 13-1-8-3-11-9-13 6-2 8-5 9-13z" fill="currentColor"/></svg>
+        <span class="fu">福</span>
+        <span class="fu-sub">阖家欢乐</span>
+      </div>
+    </div>
+    <svg class="flower fl-tl" viewBox="0 0 40 40" aria-hidden="true"><g fill="#E85D5A" opacity=".92"><ellipse cx="20" cy="9" rx="6" ry="9"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.2" fill="#F2C96B"/></svg>
+    <svg class="flower fl-br" viewBox="0 0 40 40" aria-hidden="true"><g fill="#E85D5A" opacity=".92"><ellipse cx="20" cy="9" rx="6" ry="9"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.2" fill="#F2C96B"/></svg>
+  </div>
+
+  <h1 class="title reveal d3">新年快乐</h1>
+  <p class="sub reveal d3">HAPPY NEW YEAR</p>
+
+  <div class="divider reveal d4" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 3l3.4 5.4L12 21 8.6 8.4z" fill="currentColor"/></svg>
+  </div>
+
+  <div class="wish reveal d5">
+    <p class="greet">亲爱的妈妈：</p>
+    <p>新的一年又到了，愿您岁岁平安、时时欢喜。</p>
+    <p>您笑起来的样子，是家里最暖的光；您泡的茶、说的家常话，是我心底最安稳的港湾。</p>
+    <p>愿时光对您温柔，愿健康与笑容常伴左右，愿您每天都过得舒心自在。</p>
+    <p>无论走多远，您永远是我最牵挂的人。</p>
+    <p class="end">新年快乐，妈妈！爱您，比您想象的还要多。</p>
+  </div>
+
+  <div class="heart reveal d6" aria-hidden="true">
+    <svg viewBox="0 0 32 32"><path d="M16 27C8 21 3 16.5 3 10.8 3 6.6 6.2 3.5 9.8 3.5c2.4 0 4.6 1.3 6.2 3.6 1.6-2.3 3.8-3.6 6.2-3.6C25.8 3.5 29 6.6 29 10.8 29 16.5 24 21 16 27z" fill="currentColor"/></svg>
+  </div>
+  <p class="sign reveal d7">爱您的孩子 · <b>2026年11月30日</b></p>
+</main>
+
+<p class="foot">愿这声问候，带去一整年的温暖与好运</p>
+
+<script>
+(function(){
+  var cv = document.getElementById('fx');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, parts = [];
+  function resize(){
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+  function makeP(init){
+    return {
+      x: Math.random()*W,
+      y: init ? -30-Math.random()*H*0.4 : -30,
+      r: 1+Math.random()*2.3,
+      sp: 0.35+Math.random()*1.05,
+      sway: Math.random()*Math.PI*2,
+      ph: 0.18+Math.random()*1.1,
+      a: 0.2+Math.random()*0.5
+    };
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var count = Math.min(85, Math.max(40, Math.floor(W/13)));
+  for(var i=0;i<count;i++){ parts.push(makeP(true)); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    // 关闭动画：画一帧静态金箔即可
+    for(var k=0;k<parts.length;k++){ parts[k].y = Math.random()*H; }
+    draw();
+    return;
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.y += p.sp;
+      p.sway += p.ph*0.018;
+      var x = p.x + Math.sin(p.sway)*14;
+      if(p.y > H+24){ p.y = -24; p.x = Math.random()*W; }
+      ctx.beginPath();
+      ctx.arc(x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(243,205,115,' + (p.a*(0.55+0.45*Math.sin(p.sway))) + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+<script>(function(){
+var d=document,b=d.body;if(!b)return;
+var old=b.querySelectorAll('[data-aigc-mark],#__xas_aigc_watermark__');
+for(var k=0;k<old.length;k++)old[k].parentNode&&old[k].parentNode.removeChild(old[k]);
+var f=d.createElement("div");
+f.id="__xas_aigc_watermark__";
+f.setAttribute("data-aigc-mark","true");
+f.style.cssText="position:fixed;bottom:8px;right:12px;z-index:2147483647;font-size:11px;padding:3px 7px;font-family:system-ui,sans-serif;pointer-events:none;color:rgba(30,30,30,0.6);background:rgba(255,255,255,0.4);border:0.5px solid rgba(0,0,0,0.08);border-radius:4px;line-height:1.4;backdrop-filter:blur(8px);";
+var paths=["M14.0072 26.6377C14.2318 25.9475 13.3696 25.4389 12.8659 25.9611C9.56694 29.3941 6.9736 33.4696 5.35587 37.9788C-0.86998 55.1279 7.72006 74.1728 24.7867 80.6891C33.1499 83.8815 41.0252 82.7894 44.7212 81.8812C54.0056 79.6016 63.1537 72.4609 66.7114 63.4447C67.1039 62.4525 66.6252 61.3286 65.6404 60.9222C63.78 60.1548 61.9263 59.3896 60.3721 58.7471C59.46 58.3702 58.4117 58.7402 57.9398 59.6076C56.4287 62.3753 54.8496 65.0568 52.4945 67.2274C46.0349 73.5893 36.1675 75.8621 27.5956 72.9036C14.6833 68.6487 7.76998 54.5307 12.124 41.7683C12.3668 41.0553 12.4916 40.3038 12.4621 39.55C12.242 33.8125 12.8228 30.2955 14.0072 26.6377Z","M73.6785 14.313C74.3682 14.5378 74.8765 13.675 74.3546 13.171C70.9241 9.86968 66.8514 7.27451 62.3454 5.65564C45.2084 -0.574603 26.1769 8.0215 19.6651 25.1002C16.4751 33.4692 17.5664 41.3501 18.474 45.0488C20.7519 54.3396 27.8876 63.4943 36.8974 67.0544C37.8889 67.4472 39.012 66.9681 39.4182 65.9827C40.185 64.1209 40.9497 62.2659 41.5918 60.7107C41.9684 59.7979 41.5986 58.7489 40.7318 58.2767C37.9661 56.7645 35.2865 55.1843 33.1174 52.8275C26.76 46.3634 24.4888 36.489 27.4452 27.9111C31.6971 14.9897 45.8051 8.07145 58.5586 12.4285C59.271 12.6715 60.022 12.7964 60.7753 12.7668C66.5088 12.5466 70.0233 13.1278 73.6785 14.313Z","M85.9922 73.9549C85.7676 74.6451 86.6298 75.1537 87.1335 74.6315C90.4324 71.1985 93.0258 67.123 94.6435 62.6138C100.869 45.4647 92.2793 26.4198 75.2127 19.9035C66.8495 16.7111 58.9742 17.8033 55.2782 18.7114C45.9938 20.991 36.8456 28.1317 33.288 37.1479C32.8955 38.1401 33.3742 39.264 34.3589 39.6704C36.2194 40.4378 38.0731 41.203 39.6273 41.8455C40.5394 42.2224 41.5876 41.8524 42.0596 40.985C43.5706 38.2173 45.1498 35.5358 47.5049 33.3652C53.9645 27.0033 63.8319 24.7305 72.4038 27.689C85.3161 31.9439 92.2294 46.0619 87.8754 58.8243C87.6326 59.5373 87.5078 60.2888 87.5373 61.0426C87.7574 66.7801 87.1766 70.2971 85.9922 73.9549Z","M26.2674 86.2849C25.5777 86.0601 25.0694 86.9229 25.5913 87.4269C29.0219 90.7282 33.0945 93.3234 37.6028 94.9423C54.7398 101.173 73.7713 92.5764 80.2831 75.4977C83.4731 67.1287 82.3818 59.2478 81.4742 55.5491C79.1963 46.2583 72.0606 37.1036 63.0508 33.5435C62.0593 33.1507 60.9362 33.6298 60.53 34.6152C59.7632 36.477 58.9985 38.3297 58.3564 39.885C57.9798 40.7977 58.3496 41.8467 59.2163 42.3212C61.9821 43.8334 64.6617 45.4114 66.8285 47.7704C73.1859 54.2345 75.4571 64.1089 72.5007 72.6869C68.2488 85.6082 54.1408 92.5265 41.3874 88.1694C40.6749 87.9264 39.9239 87.8015 39.1706 87.8311C33.4371 88.0513 29.9226 87.4701 26.2674 86.2826V86.2849Z"];
+b.appendChild(f);
+var svg='<svg width="14" height="14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline;vertical-align:-2px;margin:0 4px">';
+for(var i=0;i<paths.length;i++)svg+='<path d="'+paths[i]+'" fill="rgba(30,30,30,0.5)"/>';
+svg+="</svg>";
+f.innerHTML="本页面由"+svg+"超级小爱AI生成";
+})();</script>
+</body>
+</html>
