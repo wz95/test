@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="description" content="愿新年的钟声，为您敲响一整年的幸福">
+<meta property="og:title" content="新年贺卡 · 致亲爱的妈妈">
+<meta property="og:description" content="愿新年的钟声，为您敲响一整年的幸福">
+<meta itemprop="name" content="新年贺卡 · 致亲爱的妈妈">
+<meta itemprop="description" content="愿新年的钟声，为您敲响一整年的幸福">
+<meta property="og:image" content="https://test.wengzhe.cn/blessing-test/h5/a30ea9ff58174708.jpg">
+<meta itemprop="image" content="https://test.wengzhe.cn/blessing-test/h5/a30ea9ff58174708.jpg">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E1212">
+<meta name="description" content="2027 新年贺卡 · 致亲爱的妈妈">
+<title>新年贺卡 · 致亲爱的妈妈</title>
+<style>
+:root{
+  --red-950:#47100D; --red-900:#5F0E0E; --red-800:#7A1414; --red-700:#8C1D1D; --red-600:#B02A24;
+  --gold:#E9C878; --gold-deep:#C9A24B; --gold-light:#F6E5B8; --gold-pale:#FBF3DA;
+  --cream:#FFF9EC; --ink:#2A120E;
+  --t1:#F6E7C4; --t2:#E6CF9C; --t3:#C9A87C;
+  --radius:26px; --btnr:980px;
+  --serif:"Kaiti SC","STKaiti","KaiTi","SimSun","Songti SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); color:var(--t1); line-height:1.6;
+  background:
+    radial-gradient(140% 100% at 50% -12%, #A32626 0%, #7A1414 42%, #5C0E0E 78%, #47100D 100%);
+  background-attachment:fixed;
+  min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(70% 45% at 50% -5%, rgba(255,215,140,.16), transparent 70%);
+}
+
+/* ===== 灯笼（顶部两侧，全页常驻装饰） ===== */
+.lantern{position:fixed; top:-4px; width:56px; z-index:3; pointer-events:none; transform-origin:top center;
+  animation:sway 3.8s ease-in-out infinite alternate; filter:drop-shadow(0 10px 14px rgba(20,0,0,.35));}
+.lantern.l{left:14px}
+.lantern.r{right:14px; animation-delay:-1.9s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+/* ===== 封面 ===== */
+#cover{
+  position:relative; z-index:2; min-height:100svh; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:70px 20px 44px; text-align:center;
+  transition:opacity .76s ease, transform .76s ease, visibility 0s .76s;
+}
+#cover.out{opacity:0; transform:scale(1.05) translateY(-14px); visibility:hidden; pointer-events:none}
+.cover-card{
+  position:relative; width:min(520px,100%);
+  background:linear-gradient(168deg, rgba(255,255,255,.09), transparent 34%),
+             linear-gradient(160deg,#B02A24 0%,#8C1D1D 40%,#5F0E0E 100%);
+  border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);
+  border-radius:30px; padding:56px 38px 48px;
+  box-shadow:0 26px 60px rgba(25,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.cover-card::before{content:""; position:absolute; inset:10px; border:1px solid color-mix(in srgb,var(--gold) 42%,transparent); border-radius:22px; pointer-events:none}
+.cover-card::after{content:""; position:absolute; left:0;right:0;top:0; height:130px; pointer-events:none;
+  background:radial-gradient(62% 100% at 50% 0%, rgba(255,235,190,.26), transparent 72%);
+  border-radius:30px 30px 0 0;}
+.corner{position:absolute; width:42px; height:42px; color:var(--gold); opacity:.92}
+.corner.tl{top:12px;left:12px} .corner.tr{top:12px;right:12px; transform:scaleX(-1)}
+.corner.bl{bottom:12px;left:12px; transform:scaleY(-1)} .corner.br{bottom:12px;right:12px; transform:scale(-1,-1)}
+.eyebrow{position:relative; font-size:12px; letter-spacing:.52em; text-indent:.52em; color:var(--gold-light); opacity:.85; font-weight:600}
+.newyear{position:relative; font-family:var(--serif); font-weight:700;
+  font-size:clamp(46px,11vw,64px); letter-spacing:.12em; color:var(--gold-light);
+  margin:16px 0 6px; text-shadow:0 2px 20px rgba(0,0,0,.4);}
+.to{position:relative; font-family:var(--serif); font-size:clamp(20px,5.4vw,26px); letter-spacing:.24em; text-indent:.24em; color:var(--cream); margin-top:2px}
+.midline{position:relative; display:flex; align-items:center; justify-content:center; gap:14px; margin:28px 0 20px}
+.midline .line{height:1px; width:64px; background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 75%,transparent))}
+.midline .line:last-child{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 75%,transparent),transparent)}
+.fu{width:46px; height:46px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, #C4413A, #8C1D1D 72%);
+  border:1.5px solid var(--gold); color:var(--gold-light);
+  font-family:var(--serif); font-size:24px; line-height:1;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 16%,transparent), 0 6px 16px rgba(0,0,0,.3);}
+.yearline{position:relative; color:var(--gold-light); letter-spacing:.3em; text-indent:.3em; font-size:14px; opacity:.92}
+.tap{position:relative; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:30px;
+  color:var(--t2); font-size:14px; letter-spacing:.22em; text-indent:.22em;
+  animation:breathe 2.3s ease-in-out infinite;}
+.tap svg{width:17px;height:17px;color:var(--gold);flex:none}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ===== 祝福页 ===== */
+#main{position:relative; z-index:2; display:none; max-width:700px; margin:0 auto; padding:0 20px 70px;
+  opacity:0; transform:translateY(26px);
+  transition:opacity .9s ease .15s, transform .9s cubic-bezier(.22,.8,.3,1) .15s;}
+#main.in{display:block; opacity:1; transform:none}
+.head{text-align:center; padding:52px 0 6px}
+.pill{display:inline-flex; align-items:center; gap:8px; color:var(--gold-light);
+  background:color-mix(in srgb,var(--gold) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);
+  border-radius:980px; padding:8px 18px; font-size:12px; letter-spacing:.3em; text-indent:.3em; font-weight:600}
+.head h1{font-family:var(--serif); font-weight:700; font-size:clamp(32px,7.5vw,44px);
+  color:var(--gold-light); letter-spacing:.08em; margin:16px 0 8px; text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.head .sub{color:var(--t2); font-size:15px; letter-spacing:.05em}
+.floral{display:flex; align-items:center; justify-content:center; gap:12px; margin:22px 0 6px}
+.fl{width:64px; height:auto; flex:none; filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.fl.mir{transform:scaleX(-1)}
+.floral .dot{width:6px; height:6px; background:var(--gold); transform:rotate(45deg); flex:none; opacity:.9}
+.floral .dline{height:1px; width:56px; background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 60%,transparent),transparent)}
+.floral .dline:first-of-type{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 60%,transparent))}
+
+.photo-wrap{text-align:center; margin:30px 0 4px}
+.photo-frame{position:relative; display:inline-block; width:min(320px,74vw); padding:10px;
+  border-radius:24px;
+  background:linear-gradient(155deg,var(--gold-light),var(--gold-deep) 55%,var(--gold));
+  box-shadow:0 18px 44px rgba(25,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.35);}
+
+.pendant{position:absolute; left:50%; bottom:-16px; transform:translateX(-50%);
+  width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, #D9AB55, var(--gold-deep) 75%);
+  color:#5C0E0E; font-family:var(--serif); font-size:20px; line-height:1; font-weight:700;
+  box-shadow:0 4px 14px rgba(20,0,0,.4), 0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent);}
+.pendant::before{content:""; position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  width:1.5px; height:12px; background:var(--gold)}
+.photo-frame.deco{width:auto; padding:16px; border-radius:26px}
+.seal{position:relative; display:flex; align-items:center; justify-content:center;
+  width:min(216px,58vw); max-width:100%; aspect-ratio:1/1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #C4413A, #8C1D1D 72%);
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 26px rgba(0,0,0,.38), 0 0 0 7px color-mix(in srgb,var(--gold) 20%,transparent)}
+.seal::after{content:""; position:absolute; inset:9px; border:1px solid color-mix(in srgb,var(--gold) 55%,transparent); border-radius:50%}
+.seal-char{position:relative; font-family:var(--serif); font-weight:700; line-height:1;
+  font-size:clamp(68px,17vw,88px); color:var(--gold-light);
+  text-shadow:0 3px 14px rgba(0,0,0,.4)}
+
+.wish{position:relative; margin:46px auto 0; max-width:580px;
+  background:linear-gradient(168deg, rgba(255,255,255,.06), transparent 40%), rgba(46,8,8,.55);
+  border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);
+  border-radius:var(--radius); padding:34px clamp(22px,5vw,42px) 38px;
+  box-shadow:0 16px 40px rgba(20,0,0,.35);}
+.wish::before{content:""; position:absolute; inset:8px; border:1px solid color-mix(in srgb,var(--gold) 22%,transparent); border-radius:20px; pointer-events:none}
+.wish p{color:var(--t1); line-height:2.05; font-size:16px; letter-spacing:.05em; text-align:left; text-indent:2em; margin-bottom:12px}
+.wish p.greet{text-indent:0; font-family:var(--serif); font-size:21px; color:var(--gold-light); letter-spacing:.1em; margin-bottom:16px}
+.wish p.em{font-family:var(--serif); font-size:19px; color:var(--gold-light); letter-spacing:.04em; margin-top:16px}
+
+.signbox{display:flex; align-items:center; justify-content:center; gap:16px; margin:34px auto 0; max-width:460px}
+.signbox .sl,.signbox .sr{height:1px; width:56px; flex:none}
+.signbox .sl{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 70%,transparent))}
+.signbox .sr{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,transparent),transparent)}
+.sign{font-family:var(--serif); font-size:20px; letter-spacing:.16em; text-indent:.16em; color:var(--gold-light); white-space:nowrap}
+
+.actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:38px}
+.b-sec{display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:980px;
+  border:1px solid color-mix(in srgb,var(--gold) 55%,transparent); background:transparent;
+  color:var(--gold-light); font-size:14px; letter-spacing:.08em; font-family:var(--sans); cursor:pointer;
+  transition:.25s cubic-bezier(.28,.11,.32,1);}
+.b-sec svg{width:16px; height:16px; flex:none}
+.b-sec:hover{background:var(--gold-deep); color:#5C0E0E; border-color:var(--gold-deep)}
+.b-sec:active{transform:scale(.97)}
+.b-sec:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+.foot{text-align:center; margin-top:56px; color:var(--t3); font-size:12px; letter-spacing:.22em; text-indent:.22em}
+.foot .clouds{display:flex; justify-content:center; gap:10px; margin-bottom:16px; color:var(--gold)}
+.foot .clouds svg{width:40px; height:auto}
+.foot .clouds svg:nth-child(1){opacity:.34}
+.foot .clouds svg:nth-child(2){opacity:.2}
+.foot .clouds svg:nth-child(3){opacity:.1}
+.foot p{line-height:2}
+.foot .small{opacity:.75; margin-top:2px}
+
+/* ===== 烟花画布（背景装饰层） ===== */
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1}
+
+@media (max-width:640px){
+  .lantern{width:42px}
+  .cover-card{padding:48px 26px 42px}
+  .corner{width:34px;height:34px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 灯笼 -->
+<div class="lantern l" aria-hidden="true"><svg viewBox="0 0 64 150" width="56" height="131">
+  <defs><radialGradient id="lg" cx="40%" cy="35%"><stop offset="0%" stop-color="#FF7A5C"/><stop offset="55%" stop-color="#D6412E"/><stop offset="100%" stop-color="#8E1D16"/></radialGradient></defs>
+  <rect x="26" y="0" width="12" height="9" rx="3" fill="#E9C878"/>
+  <rect x="22" y="9" width="20" height="7" rx="3" fill="#C99B4A"/>
+  <ellipse cx="32" cy="58" rx="20" ry="31" fill="url(#lg)"/>
+  <ellipse cx="32" cy="58" rx="20" ry="31" fill="none" stroke="rgba(255,235,200,.5)" stroke-width="1.2"/>
+  <path d="M20 50 H44 M20 66 H44" stroke="rgba(255,235,200,.45)" stroke-width="1.2"/>
+  <rect x="22" y="89" width="20" height="7" rx="3" fill="#C99B4A"/>
+  <rect x="28" y="96" width="8" height="34" fill="none" stroke="#E9C878" stroke-width="2"/>
+  <circle cx="32" cy="117" r="4" fill="#E9C878"/>
+</svg></div>
+<div class="lantern r" aria-hidden="true"><svg viewBox="0 0 64 150" width="56" height="131">
+  <defs><radialGradient id="lg2" cx="40%" cy="35%"><stop offset="0%" stop-color="#FF7A5C"/><stop offset="55%" stop-color="#D6412E"/><stop offset="100%" stop-color="#8E1D16"/></radialGradient></defs>
+  <rect x="26" y="0" width="12" height="9" rx="3" fill="#E9C878"/>
+  <rect x="22" y="9" width="20" height="7" rx="3" fill="#C99B4A"/>
+  <ellipse cx="32" cy="58" rx="20" ry="31" fill="url(#lg2)"/>
+  <ellipse cx="32" cy="58" rx="20" ry="31" fill="none" stroke="rgba(255,235,200,.5)" stroke-width="1.2"/>
+  <path d="M20 50 H44 M20 66 H44" stroke="rgba(255,235,200,.45)" stroke-width="1.2"/>
+  <rect x="22" y="89" width="20" height="7" rx="3" fill="#C99B4A"/>
+  <rect x="28" y="96" width="8" height="34" fill="none" stroke="#E9C878" stroke-width="2"/>
+  <circle cx="32" cy="117" r="4" fill="#E9C878"/>
+</svg></div>
+
+<!-- 封面 -->
+<div id="cover" role="button" tabindex="0" aria-label="轻触开启新年贺卡">
+  <div class="cover-card">
+    <svg class="corner tl" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 40V15Q5 5 15 5h25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 40V19Q11 11 19 11h21" fill="none" stroke="currentColor" stroke-width="1"/><rect x="17" y="17" width="6" height="6" transform="rotate(45 20 20)" fill="currentColor"/></svg>
+    <svg class="corner tr" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 40V15Q5 5 15 5h25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 40V19Q11 11 19 11h21" fill="none" stroke="currentColor" stroke-width="1"/><rect x="17" y="17" width="6" height="6" transform="rotate(45 20 20)" fill="currentColor"/></svg>
+    <svg class="corner bl" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 40V15Q5 5 15 5h25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 40V19Q11 11 19 11h21" fill="none" stroke="currentColor" stroke-width="1"/><rect x="17" y="17" width="6" height="6" transform="rotate(45 20 20)" fill="currentColor"/></svg>
+    <svg class="corner br" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 40V15Q5 5 15 5h25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 40V19Q11 11 19 11h21" fill="none" stroke="currentColor" stroke-width="1"/><rect x="17" y="17" width="6" height="6" transform="rotate(45 20 20)" fill="currentColor"/></svg>
+
+    <p class="eyebrow">HAPPY NEW YEAR</p>
+    <h1 class="newyear">新年快乐</h1>
+    <p class="to">致 · 亲爱的妈妈</p>
+
+    <div class="midline">
+      <span class="line"></span>
+      <span class="fu">福</span>
+      <span class="line"></span>
+    </div>
+    <p class="yearline">2027 · 岁岁平安 · 喜乐安康</p>
+
+    <p class="tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.6A4.6 4.6 0 0 1 8.6 5c1.4 0 2.7.6 3.4 1.7C12.7 5.6 14 5 15.4 5A4.6 4.6 0 0 1 20 9.6c0 5.9-8 10.9-8 10.9z" fill="currentColor"/></svg>轻触开启贺卡</p>
+  </div>
+</div>
+
+<!-- 祝福页 -->
+<main id="main">
+  <div class="head">
+    <p class="pill">HAPPY NEW YEAR · 2027 新春</p>
+    <h1>新年快乐，亲爱的妈妈</h1>
+    <p class="sub">愿新年的钟声，为您敲响一整年的幸福</p>
+    <div class="floral">
+      <svg class="fl" viewBox="0 0 80 60" aria-hidden="true"><path d="M6 54 C20 40 26 22 44 12 C58 5 70 6 78 2" fill="none" stroke="#5C3A22" stroke-width="4" stroke-linecap="round"/><path d="M44 12 C36 6 28 2 22 4" fill="none" stroke="#5C3A22" stroke-width="3" stroke-linecap="round"/><g transform="translate(62 8)"><g fill="#F5DFE9"><ellipse rx="4" ry="6.4" cy="-5"/><ellipse rx="4" ry="6.4" transform="rotate(72)"/><ellipse rx="4" ry="6.4" transform="rotate(144)"/><ellipse rx="4" ry="6.4" transform="rotate(216)"/><ellipse rx="4" ry="6.4" transform="rotate(288)"/></g><circle r="2.6" fill="#E9C878"/></g><g transform="translate(24 6) scale(.8)"><g fill="#F5DFE9"><ellipse rx="4" ry="6.4" cy="-5"/><ellipse rx="4" ry="6.4" transform="rotate(72)"/><ellipse rx="4" ry="6.4" transform="rotate(144)"/><ellipse rx="4" ry="6.4" transform="rotate(216)"/><ellipse rx="4" ry="6.4" transform="rotate(288)"/></g><circle r="2.6" fill="#E9C878"/></g></svg>
+      <span class="dot"></span><span class="dline"></span><span class="dot"></span>
+      <svg class="fl mir" viewBox="0 0 80 60" aria-hidden="true"><path d="M6 54 C20 40 26 22 44 12 C58 5 70 6 78 2" fill="none" stroke="#5C3A22" stroke-width="4" stroke-linecap="round"/><path d="M44 12 C36 6 28 2 22 4" fill="none" stroke="#5C3A22" stroke-width="3" stroke-linecap="round"/><g transform="translate(62 8)"><g fill="#F5DFE9"><ellipse rx="4" ry="6.4" cy="-5"/><ellipse rx="4" ry="6.4" transform="rotate(72)"/><ellipse rx="4" ry="6.4" transform="rotate(144)"/><ellipse rx="4" ry="6.4" transform="rotate(216)"/><ellipse rx="4" ry="6.4" transform="rotate(288)"/></g><circle r="2.6" fill="#E9C878"/></g><g transform="translate(24 6) scale(.8)"><g fill="#F5DFE9"><ellipse rx="4" ry="6.4" cy="-5"/><ellipse rx="4" ry="6.4" transform="rotate(72)"/><ellipse rx="4" ry="6.4" transform="rotate(144)"/><ellipse rx="4" ry="6.4" transform="rotate(216)"/><ellipse rx="4" ry="6.4" transform="rotate(288)"/></g><circle r="2.6" fill="#E9C878"/></g></svg>
+    </div>
+  </div>
+
+    <div class="photo-wrap">
+    <div class="photo-frame deco" aria-hidden="true">
+      <div class="seal">
+        <span class="seal-char">福</span>
+      </div>
+      <span class="pendant">爱</span>
+    </div>
+  </div>
+
+  <div class="wish">
+    <p class="greet">亲爱的妈妈：</p>
+    <p>新年快乐！窗外的年味一天天浓了，最想念的，还是您泡的那杯热茶，和暖融融的家。</p>
+    <p>愿新岁安康，少些操劳，多些欢喜；愿时光待您温柔，让每一个午后都从容又舒展。</p>
+    <p>您是我心里最温暖的光。无论走多远，家永远是我最深的牵挂。</p>
+    <p class="em">新的一年，愿您健康顺遂、笑口常开——我永远爱您。</p>
+  </div>
+
+  <div class="signbox">
+    <span class="sl"></span>
+    <p class="sign">爱您的孩子 · 2027 新春</p>
+    <span class="sr"></span>
+  </div>
+
+  <div class="actions">
+    <button class="b-sec" id="btnFire" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="currentColor"/><path d="M19 16l.8 2.6L22 19.4l-2.2.8L19 23l-.8-2.8L16 19.4l2.2-.8z" fill="currentColor" opacity=".8"/></svg><span>再放一次烟花</span></button>
+    <button class="b-sec" id="btnVoice" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z" fill="currentColor"/><path d="M15.5 8.8a5 5 0 0 1 0 6.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M17.8 6.6a8.5 8.5 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>播放祝福语</span></button>
+  </div>
+
+  <div class="foot">
+    <div class="clouds" aria-hidden="true">
+      <svg viewBox="0 0 60 32"><path d="M14 28a10 9 0 1 1 5-17 12 11 0 0 1 22 4 9 8 0 1 1 5 13z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 60 32"><path d="M14 28a10 9 0 1 1 5-17 12 11 0 0 1 22 4 9 8 0 1 1 5 13z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 60 32"><path d="M14 28a10 9 0 1 1 5-17 12 11 0 0 1 22 4 9 8 0 1 1 5 13z" fill="currentColor"/></svg>
+    </div>
+    <p>把这页祝福，送给最亲爱的妈妈</p>
+    <p class="small">H5 贺卡 · 2027 新春 · 永远爱您</p>
+  </div>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  /* ---------- 开卡 ---------- */
+  var cover = document.getElementById('cover');
+  var main = document.getElementById('main');
+  var opened = false;
+  function openCard(){
+    if(opened) return;
+    opened = true;
+    cover.classList.add('out');
+    setTimeout(function(){ cover.style.display = 'none'; }, 780);
+    main.style.display = 'block';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ main.classList.add('in'); });
+    });
+    window.scrollTo(0, 0);
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(!rm.matches){ startAmbient(); }
+  }
+  cover.addEventListener('click', openCard);
+  cover.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openCard(); }
+  });
+
+  /* ---------- 烟花（背景装饰层） ---------- */
+  var cv = document.getElementById('fx');
+  var cx = cv.getContext('2d');
+  var W = 0, H = 0, running = false, autoTimer = null;
+  var rockets = [], parts = [];
+  var COL = ['255,214,130','255,238,214','255,150,120','255,110,92','247,232,180'];
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function launchRocket(){
+    rockets.push({
+      x: W * (0.18 + Math.random() * 0.64),
+      y: H + 10,
+      vy: -(8.5 + Math.random() * 2.5),
+      vx: (Math.random() - 0.5) * 0.6
+    });
+  }
+  function boom(x, y){
+    var n = 42 + Math.floor(Math.random() * 26);
+    for(var i = 0; i < n; i++){
+      var a = Math.random() * Math.PI * 2;
+      var sp = Math.random() * 3.6 + 1.1;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        g: 0.05, f: 0.985,
+        life: 1, decay: 0.010 + Math.random() * 0.011,
+        r: 1.5 + Math.random() * 1.5,
+        c: COL[i % COL.length]
+      });
+    }
+  }
+  function step(){
+    cx.clearRect(0, 0, W, H);
+    var i;
+    for(i = rockets.length - 1; i >= 0; i--){
+      var r = rockets[i];
+      r.x += r.vx; r.y += r.vy; r.vy += 0.12;
+      cx.fillStyle = 'rgba(255,222,150,.35)';
+      cx.beginPath(); cx.arc(r.x, r.y, 2.4, 0, 7); cx.fill();
+      if(r.vy >= -0.4){ boom(r.x, r.y); rockets.splice(i, 1); }
+    }
+    for(i = parts.length - 1; i >= 0; i--){
+      var p = parts[i];
+      p.vy += p.g; p.vx *= p.f; p.vy *= p.f;
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if(p.life <= 0){ parts.splice(i, 1); continue; }
+      cx.globalAlpha = Math.max(p.life, 0);
+      cx.fillStyle = 'rgb(' + p.c + ')';
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if(running){ requestAnimationFrame(step); }
+  }
+  function fireSalvo(n){
+    if(!running){ running = true; requestAnimationFrame(step); }
+    for(var i = 0; i < n; i++){
+      (function(d){ setTimeout(launchRocket, d); })(i * 520);
+    }
+  }
+  function startAmbient(){
+    fireSalvo(6);
+    if(autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(function(){
+      if(Math.random() < 0.7) launchRocket();
+    }, 3200);
+  }
+  document.getElementById('btnFire').addEventListener('click', function(){ fireSalvo(6); });
+
+  /* ---------- 祝福语朗读 ---------- */
+  var btnVoice = document.getElementById('btnVoice');
+  var speaking = false;
+  var WISH = '亲爱的妈妈，新年快乐！愿您在新的一年里，平安喜乐，笑口常开。愿您少些操劳，多些欢喜，把日子过得舒展又自在。您是我心里最温暖的光，无论走多远，家永远是我最深的牵挂。新的一年，愿您健康顺遂，万事如意，我永远爱您。';
+  var ICON_SPK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z" fill="currentColor"/><path d="M15.5 8.8a5 5 0 0 1 0 6.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M17.8 6.6a8.5 8.5 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+  var ICON_STOP = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z" fill="currentColor"/><path d="M16.5 9.2l4.6 5.6M21.1 9.2l-4.6 5.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+  function setVoiceUI(){
+    btnVoice.innerHTML = (speaking ? ICON_STOP : ICON_SPK) + '<span>' + (speaking ? '停止播放' : '播放祝福语') + '</span>';
+  }
+  btnVoice.addEventListener('click', function(){
+    if(speaking){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      speaking = false; setVoiceUI(); return;
+    }
+    if(!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(WISH);
+    u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1.05;
+    u.onend = function(){ speaking = false; setVoiceUI(); };
+    u.onerror = function(){ speaking = false; setVoiceUI(); };
+    try{ speechSynthesis.cancel(); }catch(e){}
+    speaking = true; setVoiceUI();
+    speechSynthesis.speak(u);
+  });
+})();
+</script>
+
+<script>(function(){
+var d=document,b=d.body;if(!b)return;
+var old=b.querySelectorAll('[data-aigc-mark],#__xas_aigc_watermark__');
+for(var k=0;k<old.length;k++)old[k].parentNode&&old[k].parentNode.removeChild(old[k]);
+var f=d.createElement("div");
+f.id="__xas_aigc_watermark__";
+f.setAttribute("data-aigc-mark","true");
+f.style.cssText="position:fixed;bottom:8px;right:12px;z-index:2147483647;font-size:11px;padding:3px 7px;font-family:system-ui,sans-serif;pointer-events:none;color:rgba(30,30,30,0.6);background:rgba(255,255,255,0.4);border:0.5px solid rgba(0,0,0,0.08);border-radius:4px;line-height:1.4;backdrop-filter:blur(8px);";
+var paths=["M14.0072 26.6377C14.2318 25.9475 13.3696 25.4389 12.8659 25.9611C9.56694 29.3941 6.9736 33.4696 5.35587 37.9788C-0.86998 55.1279 7.72006 74.1728 24.7867 80.6891C33.1499 83.8815 41.0252 82.7894 44.7212 81.8812C54.0056 79.6016 63.1537 72.4609 66.7114 63.4447C67.1039 62.4525 66.6252 61.3286 65.6404 60.9222C63.78 60.1548 61.9263 59.3896 60.3721 58.7471C59.46 58.3702 58.4117 58.7402 57.9398 59.6076C56.4287 62.3753 54.8496 65.0568 52.4945 67.2274C46.0349 73.5893 36.1675 75.8621 27.5956 72.9036C14.6833 68.6487 7.76998 54.5307 12.124 41.7683C12.3668 41.0553 12.4916 40.3038 12.4621 39.55C12.242 33.8125 12.8228 30.2955 14.0072 26.6377Z","M73.6785 14.313C74.3682 14.5378 74.8765 13.675 74.3546 13.171C70.9241 9.86968 66.8514 7.27451 62.3454 5.65564C45.2084 -0.574603 26.1769 8.0215 19.6651 25.1002C16.4751 33.4692 17.5664 41.3501 18.474 45.0488C20.7519 54.3396 27.8876 63.4943 36.8974 67.0544C37.8889 67.4472 39.012 66.9681 39.4182 65.9827C40.185 64.1209 40.9497 62.2659 41.5918 60.7107C41.9684 59.7979 41.5986 58.7489 40.7318 58.2767C37.9661 56.7645 35.2865 55.1843 33.1174 52.8275C26.76 46.3634 24.4888 36.489 27.4452 27.9111C31.6971 14.9897 45.8051 8.07145 58.5586 12.4285C59.271 12.6715 60.022 12.7964 60.7753 12.7668C66.5088 12.5466 70.0233 13.1278 73.6785 14.313Z","M85.9922 73.9549C85.7676 74.6451 86.6298 75.1537 87.1335 74.6315C90.4324 71.1985 93.0258 67.123 94.6435 62.6138C100.869 45.4647 92.2793 26.4198 75.2127 19.9035C66.8495 16.7111 58.9742 17.8033 55.2782 18.7114C45.9938 20.991 36.8456 28.1317 33.288 37.1479C32.8955 38.1401 33.3742 39.264 34.3589 39.6704C36.2194 40.4378 38.0731 41.203 39.6273 41.8455C40.5394 42.2224 41.5876 41.8524 42.0596 40.985C43.5706 38.2173 45.1498 35.5358 47.5049 33.3652C53.9645 27.0033 63.8319 24.7305 72.4038 27.689C85.3161 31.9439 92.2294 46.0619 87.8754 58.8243C87.6326 59.5373 87.5078 60.2888 87.5373 61.0426C87.7574 66.7801 87.1766 70.2971 85.9922 73.9549Z","M26.2674 86.2849C25.5777 86.0601 25.0694 86.9229 25.5913 87.4269C29.0219 90.7282 33.0945 93.3234 37.6028 94.9423C54.7398 101.173 73.7713 92.5764 80.2831 75.4977C83.4731 67.1287 82.3818 59.2478 81.4742 55.5491C79.1963 46.2583 72.0606 37.1036 63.0508 33.5435C62.0593 33.1507 60.9362 33.6298 60.53 34.6152C59.7632 36.477 58.9985 38.3297 58.3564 39.885C57.9798 40.7977 58.3496 41.8467 59.2163 42.3212C61.9821 43.8334 64.6617 45.4114 66.8285 47.7704C73.1859 54.2345 75.4571 64.1089 72.5007 72.6869C68.2488 85.6082 54.1408 92.5265 41.3874 88.1694C40.6749 87.9264 39.9239 87.8015 39.1706 87.8311C33.4371 88.0513 29.9226 87.4701 26.2674 86.2826V86.2849Z"];
+b.appendChild(f);
+var svg='<svg width="14" height="14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline;vertical-align:-2px;margin:0 4px">';
+for(var i=0;i<paths.length;i++)svg+='<path d="'+paths[i]+'" fill="rgba(30,30,30,0.5)"/>';
+svg+="</svg>";
+f.innerHTML="本页面由"+svg+"超级小爱AI生成";
+})();</script>
+</body>
+</html>
