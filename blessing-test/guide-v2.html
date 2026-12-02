@@ -150,6 +150,11 @@
   .sheet .btns .btn { height: 44px; font-size: 15px; }
   .btn-close { background: #efe3cf; color: #6b5340; }
   .btn-close:active { background: #e6d6bc; }
+  .photo-box { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
+  .photo-box[hidden] { display: none; }
+  .photo-state { font-size: 13px; color: var(--muted); margin: 0; }
+  .photo-state.ok { color: var(--leaf); }
+  .photo-box .btn { width: 100%; }
   .toast {
     position: fixed;
     left: 50%;
@@ -192,6 +197,14 @@
     <p class="hint" id="hint"></p>
     <div class="prompt" id="prompt"></div>
     <p class="flow">① 打开超级小爱，切到专家模式 → ② 粘贴这句话 → ③ 等几分钟，做好了会告诉你</p>
+    <div class="photo-box" id="photoBox" hidden>
+      <p class="photo-state" id="photoState">还没选照片</p>
+      <button class="btn btn-view" id="pick" type="button">从相册选一张妈妈的照片</button>
+      <div class="btns">
+        <button class="btn btn-view" id="fill" type="button">带图填入输入框</button>
+        <button class="btn btn-make" id="go" type="button">带图直接生成</button>
+      </div>
+    </div>
     <div class="btns">
       <button class="btn btn-close" id="close" type="button">关闭</button>
       <button class="btn btn-make" id="copy" type="button">复制这句话</button>
@@ -207,17 +220,26 @@
   var EXTRA = 'com.xiaomi.voiceassistant.extra.';
   window.__xiaoaiPrefillErr = function (e) { console.warn('[xiaoaiPrefill] error', e); };
   window.__xiaoaiPrefillOk = function (r) { console.log('[xiaoaiPrefill] ok', r); };
-  window.xiaoaiPrefill = function (text, source) {
+  window.xiaoaiPrefill = function (text, source, opts) {
     if (!window.xiaoai || typeof window.xiaoai.engine !== 'function') return false;
+    opts = opts || {};
     var requestId = 'h5_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
     var uri = 'intent:#Intent;action=' + ACTION + ';component=' + SERVICE + ';' +
       'S.' + EXTRA + 'INPUT_TEXT=' + encodeURIComponent(text) + ';' +
       'S.' + EXTRA + 'SOURCE=' + encodeURIComponent(source || 'blessing_guide_h5') + ';' +
       'S.' + EXTRA + 'REQUEST_ID=' + requestId + ';' +
-      'B.' + EXTRA + 'AUTO_SEND=false;' +
+      'B.' + EXTRA + 'AUTO_SEND=' + (opts.autoSend ? 'true' : 'false') + ';' +
       'S.' + EXTRA + 'TARGET=current;' +
+      (opts.imageUri ? 'S.' + EXTRA + 'IMAGE_URI=' + encodeURIComponent(opts.imageUri) + ';' : '') +
       'i.' + EXTRA + 'PROTOCOL_VERSION=1;end';
     window.xiaoai.engine('startService', uri, ['__xiaoaiPrefillErr', '__xiaoaiPrefillOk']);
+    return true;
+  };
+  window.xiaoaiPickImage = function (done) {
+    if (!window.xiaoai_activity || typeof window.xiaoai_activity.engine !== 'function') return false;
+    window.__xiaoaiPickOk = function (uri) { done(uri || ''); };
+    window.__xiaoaiPickErr = function (e) { console.warn('[xiaoaiPickImage] error', e); done(''); };
+    window.xiaoai_activity.engine('pickImageForPrefill', '', ['__xiaoaiPickErr', '__xiaoaiPickOk']);
     return true;
   };
 })();
@@ -225,16 +247,16 @@
 (function () {
   var PROMPT = '帮我做一个像小时候过年贴的窗花一样的新年网页，送给我从小一起长大的发小阿杰。要有毛笔字、红纸剪的窗花和噼里啪啦的鞭炮。点开后写：「还记得那年除夕，我们俩偷偷点了一挂鞭炮，把隔壁家的大黄狗吓得满院子跑吗？二十年了，新年快乐。」';
   var HINT = '复制下面这句话，到专家模式里粘贴发送。<br>把名字和那件小事换成你们自己的，祝福才是你的。';
-  var MOM_PROMPT = '用妈妈的照片给她做一张 H5 新年贺卡网页，配上祝福语';
-  var MOM_HINT = '小爱会从相册里找妈妈的照片，做进贺卡里。<br>相册里没有的话，先给小爱发一张妈妈的照片，再发送这句话。';
+  var MOM_PROMPT = '用这张妈妈的照片给她做一张 H5 新年贺卡网页，配上祝福语';
+  var MOM_HINT = '先从相册选一张妈妈的照片。<br>「带图填入输入框」会把照片和这句话放进小爱输入框，你改完再发；「带图直接生成」会等照片传好后直接发送。';
   var CARDS = [
     { tag: '网页', emoji: '🧨', bg: '#f6d6c8', title: '给多年好友', desc: '像小时候一起放鞭炮的那个除夕' },
     { tag: '网页', emoji: '🏮', bg: '#f3d3d6', title: '给认识十年的闺蜜', desc: '一页装下你们一起过的十个新年' },
     { tag: '图片', emoji: '🎆', bg: '#d6e0f0', title: '给异地的TA', desc: '画一张贺卡：隔着 1800 公里，也一起守岁' },
     { tag: '网页 · 照片', emoji: '💐', bg: '#f5e6c8', title: '给妈妈', desc: '用妈妈的照片，做一张新年贺卡网页',
-      prompt: MOM_PROMPT, hint: MOM_HINT }
+      prompt: MOM_PROMPT, hint: MOM_HINT, photo: true }
   ];
-  var current = { prompt: PROMPT };
+  var current = { prompt: PROMPT, imageUri: '' };
 
   var grid = document.getElementById('grid');
   var layer = document.getElementById('layer');
@@ -258,14 +280,44 @@
     grid.appendChild(card);
   });
 
+  var photoBox = document.getElementById('photoBox');
+  var photoState = document.getElementById('photoState');
+
+  function setPhoto(uri) {
+    current.imageUri = uri;
+    photoState.textContent = uri ? '已选好照片 ✓' : '还没选照片';
+    photoState.classList.toggle('ok', !!uri);
+  }
+
   function makeSame(c) {
-    current = { prompt: c.prompt || PROMPT };
+    current = { prompt: c.prompt || PROMPT, imageUri: '' };
     document.getElementById('sheetTitle').textContent = '做同款：' + c.title;
     document.getElementById('hint').innerHTML = c.hint || HINT;
     document.getElementById('prompt').textContent = current.prompt;
+    photoBox.hidden = !c.photo;
+    setPhoto('');
     document.body.classList.add('locked');
     layer.classList.add('open');
+    if (c.photo) return;
     try { window.xiaoaiPrefill(current.prompt); } catch (e) { console.warn('[guide] prefill threw', e); }
+  }
+
+  function pickPhoto() {
+    if (!window.xiaoaiPickImage(function (uri) {
+      if (uri) setPhoto(uri); else toast('没有选到照片');
+    })) {
+      toast('请在超级小爱里打开这个页面');
+    }
+  }
+
+  function sendWithPhoto(autoSend) {
+    if (!current.imageUri) { toast('先选一张照片'); return; }
+    var ok = false;
+    try {
+      ok = window.xiaoaiPrefill(current.prompt, 'blessing_guide_h5_photo',
+        { imageUri: current.imageUri, autoSend: autoSend });
+    } catch (e) { console.warn('[guide] prefill threw', e); }
+    if (!ok) toast('请在超级小爱里打开这个页面');
   }
 
   function closeSheet() {
@@ -310,6 +362,9 @@
   document.getElementById('close').addEventListener('click', closeSheet);
   document.getElementById('mask').addEventListener('click', closeSheet);
   document.getElementById('copy').addEventListener('click', copyPrompt);
+  document.getElementById('pick').addEventListener('click', pickPhoto);
+  document.getElementById('fill').addEventListener('click', function () { sendWithPhoto(false); });
+  document.getElementById('go').addEventListener('click', function () { sendWithPhoto(true); });
 })();
 </script>
 </body>
