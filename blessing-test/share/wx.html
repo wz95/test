@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分享到微信（测试）</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; background: #faf5ee; color: #3a2a1e; }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 18px 40px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .note { font-size: 13px; color: #8a7462; margin: 0 0 18px; line-height: 1.6; }
+  .card { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 12px; margin: 0 0 12px;
+          box-shadow: 0 1px 4px rgba(60, 30, 10, .08); }
+  .card img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; flex: none; }
+  .card .text { flex: 1; min-width: 0; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .card p { font-size: 12px; color: #8a7462; margin: 0; line-height: 1.5; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  button { flex: 1; height: 40px; border: 0; border-radius: 20px; font-size: 14px; background: #07c160; color: #fff; }
+  #log { font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; color: #6b5340; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>分享到微信（测试页）</h1>
+  <p class="note">在超级小爱里打开本页，点「分享」会弹出小爱自带的分享面板（xiaoai_share.shareLink），在面板里选「微信好友」或「朋友圈」，卡片上带超级小爱标志。用浏览器打开没有这个能力。</p>
+  <section id="list"></section>
+  <div id="log"></div>
+</main>
+<script>
+(function () {
+  var BASE = 'https://test.wengzhe.cn/blessing-test/share/';
+  var WORKS = [
+    { id: '02', title: '团圆放映厅 · 新春家庭专场', desc: '送给家人的一场新春放映。愿新年快乐，岁岁安康。' },
+    { id: '04', title: '春信邮局 · 新年快乐', desc: '春信邮局寄出的一封新年贺卡。拆开春信，点亮灯愿，把美好寄给特别的你。' },
+    { id: '13', title: '心动邮局 · 寄给你的新年情书', desc: '寄给最爱的你。一封可以拆开的新年情书，和一个属于我们的小小心愿。' },
+    { id: '16', title: '新春情书 · 写给我最喜欢的你', desc: '点亮一对宫灯，拆开一封心意，和喜欢的人一起许下新年小愿望。' },
+    { id: '17', title: '好运邮局 · 闺蜜的新春来信', desc: '好运邮局送来一封闺蜜亲启的新春贺信，祝你暴富、变美，新年快乐！' }
+  ];
+  var logEl = document.getElementById('log');
+  function log(msg) { logEl.textContent += msg + '\n'; }
+  window.__wxShareErr = function (e) { log('shareLink 出错：' + JSON.stringify(e)); };
+  window.__wxShareOk = function (r) { log('shareLink 已调用：' + JSON.stringify(r)); };
+  window.onShareResult = function (r) { log('分享结果：' + JSON.stringify(r) + '（1 成功 / 2 取消 / 3 失败）'); };
+
+  function share(w) {
+    var bridge = window.xiaoai_share;
+    if (!bridge || typeof bridge.engine !== 'function') {
+      log('没有找到 xiaoai_share：请在超级小爱里打开本页');
+      return;
+    }
+    var data = JSON.stringify([w.title, BASE + w.id + '/', w.desc, BASE + w.id + '/thumb.jpg']);
+    log('分享 ' + w.id + '：' + w.title);
+    bridge.engine('shareLink', data, ['__wxShareErr', '__wxShareOk']);
+  }
+
+  var list = document.getElementById('list');
+  var only = new URLSearchParams(location.search).get('id');
+  WORKS.filter(function (w) { return !only || w.id === only; }).forEach(function (w) {
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = '<img alt=""><div class="text"><h2></h2><p></p>' +
+      '<div class="btns"><button type="button">分享</button></div></div>';
+    card.querySelector('img').src = BASE + w.id + '/thumb.jpg';
+    card.querySelector('h2').textContent = w.id + ' ' + w.title;
+    card.querySelector('p').textContent = w.desc;
+    card.querySelector('button').addEventListener('click', function () { share(w); });
+    list.appendChild(card);
+  });
+  log('xiaoai_share：' + (window.xiaoai_share ? '可用' : '不可用'));
+})();
+</script>
+</body>
+</html>
