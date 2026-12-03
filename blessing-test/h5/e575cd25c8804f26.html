@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="description" content="本卡经当年 班主任实名认证 —— 内容过于真实，仅限你本人观看。">
+<meta property="og:title" content="新春贺卡：网吧共犯请客券">
+<meta property="og:description" content="本卡经当年 班主任实名认证 —— 内容过于真实，仅限你本人观看。">
+<meta itemprop="name" content="新春贺卡：网吧共犯请客券">
+<meta itemprop="description" content="本卡经当年 班主任实名认证 —— 内容过于真实，仅限你本人观看。">
+<meta property="og:image" content="https://test.wengzhe.cn/blessing-test/h5/e575cd25c8804f26.jpg">
+<meta itemprop="image" content="https://test.wengzhe.cn/blessing-test/h5/e575cd25c8804f26.jpg">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新春贺卡：网吧共犯请客券</title>
+<style>
+  :root{
+    --bg:#0C0608; --tint:#150A0D; --surface:#1E0E12;
+    --t1:#F2E4C0; --t2:#D8C396; --t3:#A98F5F;
+    --acc:#D7263D; --acc-h:#E83C52; --on:#FFF6E0;
+    --gold:#D4AF37; --gold2:#E8C468;
+    --good:#57A773; --warn:#E0A458; --bad:#E05252;
+    --radius:16px; --btnr:9999px; --ctrl:14px;
+    --border:rgba(212,175,55,.26);
+    --disp:'STKaiti','KaiTi','楷体','Noto Serif SC','Songti SC','SimSun',serif;
+    --body:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--t2);
+    font-family:var(--body); line-height:1.7;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{background:rgba(212,175,55,.35);color:#fff}
+  #fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+  .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ============ 封面 ============ */
+  .cover{
+    position:fixed;inset:0;z-index:80;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(215,38,61,.16), transparent 60%),
+      radial-gradient(900px 500px at 50% 110%, rgba(212,175,55,.10), transparent 60%),
+      linear-gradient(160deg,#150A0D 0%,#0C0608 55%,#1A0A0E 100%);
+    cursor:pointer;
+    transition:transform .8s cubic-bezier(.7,0,.3,1), opacity .8s ease, visibility .8s;
+  }
+  .cover.open{transform:translateY(-102%);opacity:.0;visibility:hidden}
+  .cover-inner{text-align:center;padding:0 24px}
+  .cover-banner{
+    font-family:var(--disp);font-weight:700;font-size:clamp(26px,5vw,40px);
+    color:var(--gold2);letter-spacing:.35em;text-indent:.35em;
+    border:1px solid var(--border);border-radius:6px;
+    display:inline-block;padding:8px 26px 8px 34px;margin-bottom:clamp(28px,6vh,56px);
+  }
+  .cover-main{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,56px)}
+  .couplet{
+    writing-mode:vertical-rl;letter-spacing:.42em;text-indent:.42em;
+    font-family:var(--disp);font-size:clamp(20px,3.6vw,30px);font-weight:700;
+    color:var(--t1);padding:6px 10px;border-left:1px solid var(--border);border-right:1px solid var(--border);
+  }
+  .couplet.right{color:#EFC96F;text-shadow:0 0 24px rgba(212,175,55,.35)}
+  .couplet.left{color:#E8D5A2}
+  .cover-seal{
+    width:clamp(120px,24vw,168px);height:clamp(120px,24vw,168px);
+    background:var(--acc);border:3px solid var(--gold2);border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 0 0 rgba(0,0,0,0);position:relative;
+    animation:breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .cover-seal span{
+    font-family:var(--disp);font-size:clamp(48px,9vw,72px);font-weight:700;
+    color:var(--gold2);line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.25);
+  }
+  .cover-seal small{font-size:12px;letter-spacing:.3em;color:#FFD9A0;font-family:var(--body)}
+  .cover-foot{
+    margin-top:clamp(28px,6vh,52px);font-size:14px;letter-spacing:.22em;
+    color:var(--t3);text-indent:.22em;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cover-seal{animation:none}
+  }
+
+  /* ============ 主体 ============ */
+  main{position:relative;z-index:2}
+  .hero{min-height:100svh;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  .hero-inner{opacity:0;transform:translateY(26px);transition:opacity .9s ease .15s,transform .9s cubic-bezier(.22,1,.36,1) .15s}
+  .cover.open ~ main .hero-inner{opacity:1;transform:none}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold2);font-size:13px;letter-spacing:.3em;
+    border:1px solid var(--border);border-radius:999px;padding:6px 16px 6px 18px;text-indent:.3em;
+    background:rgba(212,175,55,.07);
+  }
+  .hero h1{
+    font-family:var(--disp);font-weight:700;color:var(--t1);
+    font-size:clamp(44px,9vw,84px);line-height:1.2;margin:26px 0 14px;
+    text-shadow:0 0 40px rgba(212,175,55,.18);
+  }
+  .hero h1 .gold{color:var(--gold2)}
+  .hero .sub{font-size:clamp(15px,2.4vw,18px);color:var(--t2);max-width:560px;margin:0 auto}
+  .hero .sub b{color:var(--gold2);font-weight:600}
+  .hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .pill{
+    color:var(--gold2);background:rgba(212,175,55,.08);
+    border:1px solid var(--border);border-radius:999px;
+    font-size:12.5px;letter-spacing:.12em;padding:7px 16px;
+  }
+
+  /* ============ 区块 ============ */
+  .sect{padding:clamp(56px,9vw,104px) 0}
+  .sect.tint{background:var(--tint)}
+  .sect-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+  .sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sect-head .tag{color:var(--gold2);font-size:13px;letter-spacing:.26em;display:block;margin-bottom:12px}
+  .sect-head h2{
+    font-family:var(--disp);font-weight:700;color:var(--t1);
+    font-size:clamp(28px,5vw,46px);line-height:1.3;
+  }
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);border:0;margin:0}
+
+  /* ============ 正事：请客 ============ */
+  .promise-card{
+    background:linear-gradient(165deg,var(--surface),#160A0D);
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:clamp(30px,6vw,56px);text-align:center;position:relative;overflow:hidden;
+  }
+  .promise-card::before{
+    content:"";position:absolute;inset:10px;border:1px dashed rgba(212,175,55,.22);
+    border-radius:calc(var(--radius) - 6px);pointer-events:none;
+  }
+  .big-wrap{position:relative;display:inline-block;margin:10px auto 6px}
+  .big{
+    font-family:var(--disp);font-weight:700;line-height:1.25;
+    font-size:clamp(58px,13vw,110px);color:var(--t1);letter-spacing:.04em;
+  }
+  .big .gold{color:var(--gold2);text-shadow:0 0 46px rgba(212,175,55,.4)}
+  .reason{font-size:clamp(15px,2.3vw,17px);color:var(--t2);max-width:520px;margin:14px auto 28px}
+  .reason b{color:var(--gold2);font-weight:600}
+  .stamp{
+    position:absolute;top:58%;left:50%;width:96px;height:96px;
+    transform:translate(-50%,-50%) rotate(-8deg) scale(0);opacity:0;
+    background:var(--acc);border:3px solid var(--gold2);border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(215,38,61,.35);
+  }
+  .stamp span{
+    writing-mode:vertical-rl;letter-spacing:.16em;
+    font-family:var(--disp);font-weight:700;font-size:25px;color:var(--gold2);
+  }
+  .stamp.show{animation:stampIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+  .stamp.fade{transition:opacity .7s ease,transform .7s ease;opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.92)}
+  @keyframes stampIn{
+    0%{transform:translate(-50%,-50%) rotate(-8deg) scale(2.6);opacity:0}
+    55%{transform:translate(-50%,-50%) rotate(-8deg) scale(.92);opacity:1}
+    100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}
+  }
+  .stamp-note{margin-top:18px;font-size:13px;color:var(--t3);letter-spacing:.08em}
+
+  .b-pri{
+    background:var(--acc);color:var(--on);
+    border:1px solid var(--gold2);border-radius:var(--btnr);
+    padding:14px 30px;font:600 16px var(--body);cursor:pointer;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:background .25s,transform .25s,box-shadow .25s;
+  }
+  .b-pri:hover,.b-pri:focus{background:var(--acc-h);color:var(--on);transform:translateY(-2px)}
+  .b-pri:active{transform:none}
+  .b-pri:disabled{opacity:.85;cursor:default;transform:none}
+  .b-pri:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+  .b-sec{
+    background:transparent;color:var(--gold2);
+    border:1px solid var(--gold2);border-radius:var(--btnr);
+    padding:12px 26px;font:600 15px var(--body);cursor:pointer;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:background .25s,color .25s,transform .25s;
+  }
+  .b-sec:hover,.b-sec:focus{background:var(--gold2);color:#2A0A0E}
+  .b-sec:active{transform:translateY(1px)}
+  .b-sec:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+  .b-pri svg,.b-sec svg{width:19px;height:19px;flex:none}
+
+  .fine{margin-top:16px;font-size:12.5px;color:var(--t3);letter-spacing:.04em}
+
+  /* ============ 回忆杀 ============ */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,28px)}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:clamp(22px,3.5vw,34px);position:relative;
+  }
+  .card .icon{
+    width:40px;height:40px;border-radius:12px;color:var(--gold2);
+    background:rgba(212,175,55,.1);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card .icon svg{width:20px;height:20px}
+  .card-title{font-family:var(--disp);font-weight:700;color:var(--gold2);font-size:19px;margin-bottom:12px}
+  .card p{font-size:15px;color:var(--t2)}
+  .card p+p{margin-top:12px}
+  .card p b{color:var(--gold2);font-weight:600}
+  .quote{
+    border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:14px 0;
+    font-family:var(--disp);font-size:18px;color:var(--t1);line-height:1.8;
+  }
+  .quote small{display:block;font-family:var(--body);font-size:13px;color:var(--t3);margin-top:6px;letter-spacing:.1em}
+  .story .cta{text-align:center;margin-top:clamp(26px,4vw,40px)}
+
+  /* 台词横幅 Toast */
+  .line-banner{
+    position:fixed;top:18px;left:50%;z-index:90;
+    transform:translate(-50%,-160%);pointer-events:none;
+    transition:transform .55s cubic-bezier(.22,1,.36,1);
+  }
+  .line-banner.show{transform:translate(-50%,0);pointer-events:auto}
+  .banner-box{
+    background:var(--acc);border:2px solid var(--gold2);border-radius:12px;
+    padding:16px 22px 12px;text-align:center;cursor:pointer;
+    box-shadow:0 14px 40px rgba(215,38,61,.4);
+  }
+  .banner-box p{
+    writing-mode:vertical-rl;letter-spacing:.3em;text-indent:.3em;
+    font-family:var(--disp);font-weight:700;font-size:30px;color:var(--on);line-height:1.4;margin:0 auto;
+  }
+  .banner-box span{display:block;margin-top:4px;font-size:12px;letter-spacing:.14em;color:#FFD9A0}
+
+  /* ============ 梗卡片 ============ */
+  .jokes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,3vw,28px)}
+  .joke-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:clamp(22px,3.5vw,32px);
+  }
+  .joke-card .icon{
+    width:40px;height:40px;border-radius:12px;color:var(--gold2);
+    background:rgba(212,175,55,.1);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .joke-card .icon svg{width:20px;height:20px}
+  .joke-card h3{font-family:var(--disp);font-weight:700;color:var(--t1);font-size:18px;margin-bottom:10px}
+  .joke-card p{font-size:14.5px;color:var(--t2)}
+  .joke-card p b{color:var(--gold2);font-weight:600}
+
+  /* ============ 祝福 ============ */
+  .wish-box{
+    text-align:center;max-width:760px;margin:0 auto;
+    background:linear-gradient(165deg,var(--surface),#160A0D);
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:clamp(34px,6vw,60px);
+  }
+  .wish-box .big-line{
+    font-family:var(--disp);font-weight:700;color:var(--gold2);
+    font-size:clamp(30px,6vw,52px);line-height:1.4;margin-bottom:22px;
+    text-shadow:0 0 36px rgba(212,175,55,.28);
+  }
+  .wish-box p{font-size:clamp(15px,2.3vw,17px);color:var(--t2);max-width:600px;margin:0 auto 14px}
+  .wish-box p b{color:var(--gold2);font-weight:600}
+  .wish-box .must{
+    margin-top:26px;font-family:var(--disp);font-weight:700;
+    font-size:clamp(22px,4vw,32px);color:var(--t1);
+  }
+  .wish-box .must .gold{color:var(--gold2)}
+
+  /* ============ 落款 ============ */
+  footer{padding:clamp(44px,7vw,72px) 24px 64px;text-align:right}
+  footer .wrap{max-width:1040px}
+  .sign{font-family:var(--disp);font-weight:700;font-size:clamp(24px,4vw,34px);color:var(--t1)}
+  .sign .gold{color:var(--gold2)}
+  .meta{margin-top:8px;font-size:13.5px;color:var(--t3);letter-spacing:.1em}
+  .tiny{margin-top:26px;font-size:12px;color:var(--t3);letter-spacing:.06em;opacity:.85}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:760px){
+    .two-col,.jokes-grid{grid-template-columns:1fr}
+    .couplet{letter-spacing:.28em;text-indent:.28em;font-size:clamp(17px,4.6vw,22px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto}
+    .hero-inner{opacity:1;transform:none}
+    .cover{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<!-- ============ 封面 ============ -->
+<div class="cover" id="cover" role="button" tabindex="0" aria-label="翻开贺卡">
+  <div class="cover-inner">
+    <div class="cover-banner">新 春 快 乐</div>
+    <div class="cover-main">
+      <div class="couplet right">网吧门口<br>共患难</div>
+      <div class="cover-seal"><span>拆</span><small>点此翻开</small></div>
+      <div class="couplet left">酒桌之上<br>我做东</div>
+    </div>
+    <p class="cover-foot">致：我那初中共犯 · 仅限本人拆阅</p>
+  </div>
+</div>
+
+<!-- 班主任台词横幅 -->
+<div class="line-banner" id="lineBanner" aria-live="polite">
+  <div class="banner-box">
+    <p>「你俩，去哪儿？」</p>
+    <span>—— 班主任 · 手持保温杯（点击关闭）</span>
+  </div>
+</div>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">致 · 初中共犯</span>
+      <h1>新春快乐<span class="gold">，兄弟</span></h1>
+      <p class="sub">本卡经当年<b>班主任实名认证</b>——<br>内容过于真实，仅限你本人观看。</p>
+      <div class="hero-badges">
+        <span class="pill">认证编号：2026-网吧门口</span>
+        <span class="pill">保密等级：AAA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 正事：我请客 ============ -->
+  <section class="sect">
+    <div class="wrap">
+      <div class="sect-head center">
+        <span class="tag">— 先 说 正 事 —</span>
+        <h2>今年过年，必须聚一次</h2>
+      </div>
+      <div class="promise-card">
+        <div class="big-wrap">
+          <div class="big">我<span class="gold">请客</span></div>
+        </div>
+        <p class="reason">毕竟当年网吧那<b>三块五</b>，是你帮我垫的。<br>这份人情，我记了大半辈子。</p>
+        <button class="b-pri" id="stampBtn" aria-label="盖章存证，我请客说到做到">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.3L22 18l-2.1.7L19 21l-.9-2.3L16 18l2.1-.7L19 15z"/></svg>
+          盖章存证 · 我请客说到做到
+        </button>
+        <p class="fine">承诺有效期：直到你说出「兄弟，我到了」为止。上不封顶，概不反悔。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 回忆杀 ============ -->
+  <section class="sect tint">
+    <div class="wrap">
+      <div class="sect-head">
+        <span class="tag">— 限 定 回 忆 · 保 密 级 别 AAA —</span>
+        <h2>初中某日，网吧门口</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+          </div>
+          <div class="card-title">班主任 · 现场语录</div>
+          <div class="quote">「你俩，去哪儿？」</div>
+          <p>「老……老师，我们去图书馆。」</p>
+          <p>「图书馆？图书馆在网吧对面。你们这个方向，是去借阅《星际争霸》攻略？」</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v10H3z"/><path d="M3 11V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4"/><path d="M7 17h.01M11 17h2"/></svg>
+          </div>
+          <div class="card-title">当事人 · 官方回忆</div>
+          <p>据当事人（也就是我俩）回忆：那天下午，我们以每秒五米的配速冲向网吧，在距门口<b>三步远</b>的地方，被一尊保温杯拦住了去路。</p>
+          <p>班主任淡淡开口：「一人八百字检讨，明天早读前交。」后来听说，那两份检讨被他裱起来挂在了办公室墙上，标题是——<b>《网吧门口，必有伏兵》</b>。</p>
+        </div>
+      </div>
+      <div class="story cta">
+        <button class="b-sec" id="lineBtn" aria-label="还原班主任经典台词">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+          还原经典台词
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 整蛊条款 ============ -->
+  <section class="sect">
+    <div class="wrap">
+      <div class="sect-head center">
+        <span class="tag">— 整 蛊 条 款 · 由 损 友 协 会 友 情 提 供 —</span>
+        <h2>以下条款，签字即生效</h2>
+      </div>
+      <div class="jokes-grid">
+        <div class="joke-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>第一条 · 官方认证</h3>
+          <p>本卡由当年被堵在门口的两位当事人联合签发，班主任友情背书。背书结论：<b>「这两个人，还是老样子。」</b></p>
+        </div>
+        <div class="joke-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15.5 12h.01M17.5 14h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.6 2.3L2 10v6a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-1h10v1a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-6l-1.1-2.7A4 4 0 0 0 17.3 5z"/></svg>
+          </div>
+          <h3>第二条 · 时代变迁</h3>
+          <p>当年：班主任堵在门口，我们堵在屏后。<br>如今：你堵在酒桌那头，我堵在这头。<br><b>谁也别想跑。</b></p>
+        </div>
+        <div class="joke-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-2-3H5L3 7z"/><path d="M3 7v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/><path d="M16 11a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3>第三条 · 请客标准</h3>
+          <p>按当年网吧消费水平的<b>三倍</b>执行，折合人民币约等于：一顿烧烤 + 两瓶快乐水 + 不限量吹牛。<b>上不封顶。</b></p>
+        </div>
+        <div class="joke-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          </div>
+          <h3>第四条 · 风险提示</h3>
+          <p>若今年见不到你，本人将把当年检讨复印件贴在你家<b>小区公告栏</b>，落款写你名字。<b>本条款最终解释权归我。</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 祝福 ============ -->
+  <section class="sect tint">
+    <div class="wrap">
+      <div class="wish-box">
+        <div class="big-line">愿你平安、健康、发财</div>
+        <p>新的一年，愿你打游戏<b>把把超神</b>，上班摸鱼<b>永不穿帮</b>，抢红包的手速<b>快过班主任堵门的速度</b>。</p>
+        <p>也愿你记得——有个傻子，初中替你垫过三块五，今年还想请你吃饭。</p>
+        <div class="must">新春快乐，兄弟。<span class="gold">我请客，你必须来。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 落款 ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="sign">你的发小<span class="gold">（兼共犯）</span></div>
+      <div class="meta">2026年12月03日 · 于当年事发地十公里内</div>
+      <p class="tiny">本页面的含金量：一张请客券 + 一段黑历史 + 一整年的兄弟情</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 封面翻开 ---------- */
+  var cover = document.getElementById('cover');
+  function openCover(){
+    if(cover.classList.contains('open')) return;
+    cover.classList.add('open');
+    cover.setAttribute('aria-hidden','true');
+    if(!reduce){
+      setTimeout(function(){ fireBurst(window.innerWidth/2, window.innerHeight*0.35, 80); }, 380);
+    }
+  }
+  cover.addEventListener('click', openCover);
+  cover.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openCover(); }
+  });
+
+  /* ---------- 粒子背景 ---------- */
+  var cvs = document.getElementById('fx');
+  var ctx = cvs.getContext('2d');
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, dots = [], burst = [];
+
+  function seed(){
+    dots = [];
+    var n = Math.min(90, Math.floor(W*H/22000));
+    for(var i=0;i<n;i++){
+      dots.push({
+        x: Math.random()*W, y: Math.random()*H,
+        r: Math.random()*1.6+0.4, a: Math.random()*0.45+0.12,
+        s: Math.random()*0.6+0.2, p: Math.random()*Math.PI*2
+      });
+    }
+  }
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = Math.round(W*DPR); cvs.height = Math.round(H*DPR);
+    cvs.style.width = W+'px'; cvs.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    seed();
+    if(reduce) drawStatic();
+  }
+  function drawStatic(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#E8C468';
+    for(var i=0;i<dots.length;i++){
+      var d = dots[i];
+      ctx.globalAlpha = d.a;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(ts){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#E8C468';
+    for(var i=0;i<dots.length;i++){
+      var d = dots[i];
+      d.p += d.s*0.016;
+      var y = d.y + Math.sin(d.p)*0.7;
+      ctx.globalAlpha = d.a;
+      ctx.beginPath();
+      ctx.arc(d.x, y, d.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    for(var j=burst.length-1;j>=0;j--){
+      var b = burst[j];
+      b.x += b.vx*0.016; b.y += b.vy*0.016;
+      b.vy += 46*0.016; b.life -= 0.016;
+      if(b.life <= 0 || b.y > H+24 || b.x < -24 || b.x > W+24){ burst.splice(j,1); continue; }
+      ctx.globalAlpha = Math.max(b.life / b.maxLife, 0);
+      ctx.fillStyle = b.c;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    window.requestAnimationFrame(loop);
+  }
+  function fireBurst(x, y, n){
+    var cols = ['#E8C468','#D4AF37','#F5D67B','#FF6B6B','#FFD24D'];
+    for(var i=0;i<n;i++){
+      var ang = Math.random()*Math.PI*2;
+      var sp = Math.random()*280+70;
+      var life = Math.random()*1.1+0.5;
+      burst.push({
+        x:x, y:y,
+        vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-70,
+        r:Math.random()*2.4+0.8,
+        c:cols[Math.floor(Math.random()*cols.length)],
+        life:life, maxLife:life
+      });
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  if(reduce){ drawStatic(); } else { window.requestAnimationFrame(loop); }
+
+  /* ---------- 盖章 ---------- */
+  var stampBtn = document.getElementById('stampBtn');
+  stampBtn.addEventListener('click', function(){
+    if(stampBtn.disabled) return;
+    var r = stampBtn.getBoundingClientRect();
+    fireBurst(r.left + r.width/2, r.top + r.height/2, 90);
+
+    var wrap = stampBtn.closest('.promise-card');
+    var st = document.createElement('div');
+    st.className = 'stamp';
+    st.innerHTML = '<span>我请客</span>';
+    wrap.appendChild(st);
+    window.requestAnimationFrame(function(){ st.classList.add('show'); });
+
+    stampBtn.disabled = true;
+    stampBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7.5"/></svg>' +
+      '已盖章 · 说到做到';
+
+    var note = document.createElement('p');
+    note.className = 'stamp-note';
+    note.textContent = '此券已盖章，截图存证，聚会时凭此结算。';
+    wrap.appendChild(note);
+
+    setTimeout(function(){ st.classList.add('fade'); }, 2600);
+    setTimeout(function(){ if(st.parentNode) st.parentNode.removeChild(st); }, 3400);
+  });
+
+  /* ---------- 班主任台词横幅 ---------- */
+  var lineBtn = document.getElementById('lineBtn');
+  var banner = document.getElementById('lineBanner');
+  function showLine(){
+    banner.classList.remove('show');
+    void banner.offsetWidth;
+    banner.classList.add('show');
+    clearTimeout(banner._t);
+    banner._t = setTimeout(function(){ banner.classList.remove('show'); }, 4200);
+  }
+  lineBtn.addEventListener('click', showLine);
+  banner.addEventListener('click', function(){ banner.classList.remove('show'); });
+})();
+</script>
+
+<script>(function(){
+var d=document,b=d.body;if(!b)return;
+var old=b.querySelectorAll('[data-aigc-mark],#__xas_aigc_watermark__');
+for(var k=0;k<old.length;k++)old[k].parentNode&&old[k].parentNode.removeChild(old[k]);
+var f=d.createElement("div");
+f.id="__xas_aigc_watermark__";
+f.setAttribute("data-aigc-mark","true");
+f.style.cssText="position:fixed;bottom:8px;right:12px;z-index:2147483647;font-size:11px;padding:3px 7px;font-family:system-ui,sans-serif;pointer-events:none;color:rgba(30,30,30,0.6);background:rgba(255,255,255,0.4);border:0.5px solid rgba(0,0,0,0.08);border-radius:4px;line-height:1.4;backdrop-filter:blur(8px);";
+var paths=["M14.0072 26.6377C14.2318 25.9475 13.3696 25.4389 12.8659 25.9611C9.56694 29.3941 6.9736 33.4696 5.35587 37.9788C-0.86998 55.1279 7.72006 74.1728 24.7867 80.6891C33.1499 83.8815 41.0252 82.7894 44.7212 81.8812C54.0056 79.6016 63.1537 72.4609 66.7114 63.4447C67.1039 62.4525 66.6252 61.3286 65.6404 60.9222C63.78 60.1548 61.9263 59.3896 60.3721 58.7471C59.46 58.3702 58.4117 58.7402 57.9398 59.6076C56.4287 62.3753 54.8496 65.0568 52.4945 67.2274C46.0349 73.5893 36.1675 75.8621 27.5956 72.9036C14.6833 68.6487 7.76998 54.5307 12.124 41.7683C12.3668 41.0553 12.4916 40.3038 12.4621 39.55C12.242 33.8125 12.8228 30.2955 14.0072 26.6377Z","M73.6785 14.313C74.3682 14.5378 74.8765 13.675 74.3546 13.171C70.9241 9.86968 66.8514 7.27451 62.3454 5.65564C45.2084 -0.574603 26.1769 8.0215 19.6651 25.1002C16.4751 33.4692 17.5664 41.3501 18.474 45.0488C20.7519 54.3396 27.8876 63.4943 36.8974 67.0544C37.8889 67.4472 39.012 66.9681 39.4182 65.9827C40.185 64.1209 40.9497 62.2659 41.5918 60.7107C41.9684 59.7979 41.5986 58.7489 40.7318 58.2767C37.9661 56.7645 35.2865 55.1843 33.1174 52.8275C26.76 46.3634 24.4888 36.489 27.4452 27.9111C31.6971 14.9897 45.8051 8.07145 58.5586 12.4285C59.271 12.6715 60.022 12.7964 60.7753 12.7668C66.5088 12.5466 70.0233 13.1278 73.6785 14.313Z","M85.9922 73.9549C85.7676 74.6451 86.6298 75.1537 87.1335 74.6315C90.4324 71.1985 93.0258 67.123 94.6435 62.6138C100.869 45.4647 92.2793 26.4198 75.2127 19.9035C66.8495 16.7111 58.9742 17.8033 55.2782 18.7114C45.9938 20.991 36.8456 28.1317 33.288 37.1479C32.8955 38.1401 33.3742 39.264 34.3589 39.6704C36.2194 40.4378 38.0731 41.203 39.6273 41.8455C40.5394 42.2224 41.5876 41.8524 42.0596 40.985C43.5706 38.2173 45.1498 35.5358 47.5049 33.3652C53.9645 27.0033 63.8319 24.7305 72.4038 27.689C85.3161 31.9439 92.2294 46.0619 87.8754 58.8243C87.6326 59.5373 87.5078 60.2888 87.5373 61.0426C87.7574 66.7801 87.1766 70.2971 85.9922 73.9549Z","M26.2674 86.2849C25.5777 86.0601 25.0694 86.9229 25.5913 87.4269C29.0219 90.7282 33.0945 93.3234 37.6028 94.9423C54.7398 101.173 73.7713 92.5764 80.2831 75.4977C83.4731 67.1287 82.3818 59.2478 81.4742 55.5491C79.1963 46.2583 72.0606 37.1036 63.0508 33.5435C62.0593 33.1507 60.9362 33.6298 60.53 34.6152C59.7632 36.477 58.9985 38.3297 58.3564 39.885C57.9798 40.7977 58.3496 41.8467 59.2163 42.3212C61.9821 43.8334 64.6617 45.4114 66.8285 47.7704C73.1859 54.2345 75.4571 64.1089 72.5007 72.6869C68.2488 85.6082 54.1408 92.5265 41.3874 88.1694C40.6749 87.9264 39.9239 87.8015 39.1706 87.8311C33.4371 88.0513 29.9226 87.4701 26.2674 86.2826V86.2849Z"];
+b.appendChild(f);
+var svg='<svg width="14" height="14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline;vertical-align:-2px;margin:0 4px">';
+for(var i=0;i<paths.length;i++)svg+='<path d="'+paths[i]+'" fill="rgba(30,30,30,0.5)"/>';
+svg+="</svg>";
+f.innerHTML="本页面由"+svg+"超级小爱AI生成";
+})();</script>
+</body>
+</html>
