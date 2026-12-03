@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e1d6">
+  <meta name="description" content="寄给最爱的你。一封可以拆开的新年情书，和一个属于我们的小小心愿。">
+  <title>心动邮局 · 寄给你的新年情书</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="心动邮局 · 寄给你的新年情书">
+<meta property="og:description" content="寄给最爱的你。一封可以拆开的新年情书，和一个属于我们的小小心愿。">
+<meta property="og:image" content="https://test.wengzhe.cn/blessing-test/share/13/thumb.jpg">
+<meta property="og:url" content="https://test.wengzhe.cn/blessing-test/share/13/">
+<meta itemprop="name" content="心动邮局 · 寄给你的新年情书">
+<meta itemprop="description" content="寄给最爱的你。一封可以拆开的新年情书，和一个属于我们的小小心愿。">
+<meta itemprop="image" content="https://test.wengzhe.cn/blessing-test/share/13/thumb.jpg">
+  <link rel="icon" href="./assets/heart-mail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/card.css">
+  <link rel="preload" href="./assets/post-office.webp" as="image">
+  <script src="./assets/card.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-envelope" viewBox="0 0 24 24">
+        <rect x="2.5" y="5.2" width="19" height="14" rx="2.7"/>
+        <path d="m3.5 6.5 7.1 5.8a2.1 2.1 0 0 0 2.8 0l7.1-5.8M4 18l5.2-4.8M20 18l-5.2-4.8"/>
+      </symbol>
+      <symbol id="icon-letter" viewBox="0 0 24 24">
+        <path d="M6 2.8h8.5L19.5 8v12.2a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6V4.4A1.6 1.6 0 0 1 6 2.8Z"/>
+        <path d="M14 3v5.5h5M8 12h7.6M8 15.7h5.6"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12.7 3.6 2.5 5.1 5.5.9a.9.9 0 0 1 .5 1.5l-4 3.9.9 5.5a.9.9 0 0 1-1.3.9l-5-2.6-5 2.6a.9.9 0 0 1-1.2-.9l.9-5.5-4-3.9a.9.9 0 0 1 .5-1.5l5.5-.9 2.5-5.1a.9.9 0 0 1 1.7 0Z"/>
+      </symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24">
+        <path d="m14.6 5.3 4.1 4.1M4.6 15.6 16.7 3.5a2 2 0 0 1 2.8 0l1.1 1.1a2 2 0 0 1 0 2.8L8.5 19.5 3 21z"/>
+        <path d="m4.6 15.6 3.9 3.9"/>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 20.5C9.8 18.8 2.2 13.9 2.2 8.4 2.2 2.7 9 1.3 12 6.2c3.2-5.1 9.8-3.2 9.8 2.2 0 5.2-7.4 10.4-9.8 12.1Z"/>
+      </symbol>
+      <symbol id="icon-note" viewBox="0 0 24 24">
+        <path d="M9 16V5.6L20 3v10.4M9 9l11-2.7"/>
+        <ellipse cx="6.1" cy="17.4" rx="3.1" ry="2.2" transform="rotate(-15 6.1 17.4)" fill="currentColor" stroke="none"/>
+        <ellipse cx="17.1" cy="14.8" rx="3.1" ry="2.2" transform="rotate(-15 17.1 14.8)" fill="currentColor" stroke="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header class="masthead">
+      <a class="brand" href="#cover" aria-label="心动邮局，返回信封">
+        <img src="./assets/heart-mail.svg" width="65" height="49" alt="">
+        <span class="brand-type">
+          <strong>心动邮局</strong>
+          <span lang="en">LOVE POST OFFICE</span>
+        </span>
+      </a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="开启背景音乐">
+        <svg class="icon" aria-hidden="true"><use href="#icon-note"/></svg>
+        <span id="music-label">开启音乐</span>
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <audio id="music" src="./assets/music-box.mp3" preload="none" loop></audio>
+    </header>
+
+    <main class="stage">
+      <div class="stationery">
+        <div class="sheets">
+          <div class="back-sheet" aria-hidden="true"></div>
+          <div class="washi" aria-hidden="true"></div>
+          <div class="front-sheet">
+            <section class="panel cover" data-panel="cover" aria-labelledby="cover-heading">
+              <img class="postage" src="./assets/postage.svg" width="238" height="118" alt="" aria-hidden="true">
+              <div class="cover-grid">
+                <p class="address"><em lang="en">To.</em><span>我最爱的女孩</span></p>
+                <h1 class="greeting" id="cover-heading" tabindex="-1">
+                  <img src="./assets/greeting.webp" width="1093" height="472" alt="新年快乐，我的宝贝">
+                </h1>
+                <p class="blessing">新的一年，也想牵着你的手，<br>把日子过甜，一起慢慢变好。</p>
+                <div class="cover-action">
+                  <a class="primary" href="#letter">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-envelope"/></svg>
+                    拆开这封情书
+                  </a>
+                  <svg class="mail-trail" viewBox="0 0 105 42" fill="none" aria-hidden="true">
+                    <path d="M3 33c18 2 41-4 49-19 5-11-5-14-9-6-6 12 9 23 23 18 8-2 14-8 19-16" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="3 4.2"/>
+                    <path d="M86 8c-3-6 3-9 6-4 3-5 8-2 6 2-2 5-7 7-9 8z" fill="#d5897b" transform="rotate(15 92 8)"/>
+                  </svg>
+                </div>
+                <figure class="cover-art">
+                  <span class="glint g-one" aria-hidden="true"></span>
+                  <span class="glint g-two" aria-hidden="true"></span>
+                  <span class="glint g-three" aria-hidden="true"></span>
+                  <img src="./assets/post-office.webp" alt="围着红围巾的小熊和戴着蝴蝶结的兔兔，一起往红邮筒里投爱心信。" width="1322" height="1190" fetchpriority="high">
+                </figure>
+              </div>
+              <div class="card-foot">
+                <p class="sender"><em lang="en">From.</em> 一直偏爱你的我 <span aria-hidden="true">♡</span></p>
+                <div class="air-label" aria-hidden="true"><i></i><span lang="en">AIR MAIL</span><i></i></div>
+              </div>
+            </section>
+
+            <section class="panel letter" data-panel="letter" aria-labelledby="letter-heading" hidden>
+              <div class="letter-grid">
+                <article class="letter-body">
+                  <h2 id="letter-heading" tabindex="-1">亲爱的宝贝，</h2>
+                  <p>新年快乐呀！今年的第一个拥抱，先折好放进信封里。等见到你的时候，再换一个暖乎乎的真的。</p>
+                  <p>愿你有勇气去做喜欢的事，也有安心偷懒的下午。开心的时候我陪你笑，累了就往我这边靠一靠。</p>
+                  <p>新的一年，我们牵着手，学一道新菜，看几场日落，把「好想试试」变成「我们做到啦」。</p>
+                  <p class="closing-line">慢慢来，一起变好。我一直在你身边。</p>
+                </article>
+                <figure class="keepsake">
+                  <img src="./assets/winter-evening.webp" width="1100" height="825" alt="小熊和兔兔肩靠着肩，一起看新年的烟花。">
+                  <figcaption>下次，也和你一起看烟花 <span>♡</span></figcaption>
+                </figure>
+              </div>
+              <div class="card-foot letter-foot">
+                <p class="sender"><em lang="en">From.</em> 一直偏爱你的我 <span aria-hidden="true">♡</span></p>
+                <a class="primary" href="#wish"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>写个新年心愿</a>
+              </div>
+            </section>
+
+            <section class="panel wish" data-panel="wish" aria-labelledby="wish-heading" hidden>
+              <div class="wish-grid">
+                <div class="wish-content">
+                  <p class="address"><em lang="en">To.</em><span>未来的我们</span></p>
+                  <div id="wish-editor">
+                    <h2 id="wish-heading" tabindex="-1">我们的小心愿</h2>
+                    <p class="wish-lead">新的一年，想和我一起做什么呀？</p>
+                    <form id="wish-form">
+                      <label for="wish-text" class="sr-only">写下我们想一起实现的新年心愿</label>
+                      <div class="note-field">
+                        <textarea id="wish-text" rows="3" maxlength="80" required placeholder="我想和你一起……" aria-describedby="wish-count save-note"></textarea>
+                        <span id="wish-count">0 / 80</span>
+                      </div>
+                      <div class="suggestions" role="group" aria-label="选一个心愿，或自己写">
+                        <button type="button" data-wish="一起去海边看日出">去看日出</button>
+                        <button type="button" data-wish="一起学会做一道拿手菜">学一道菜</button>
+                        <button type="button" data-wish="一起拍满一相册的合照">拍好多合照</button>
+                      </div>
+                      <button class="primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>封存小心愿</button>
+                      <p class="local-note" id="save-note">心愿会保存在这个浏览器里。</p>
+                    </form>
+                  </div>
+                  <div class="wish-receipt" id="wish-receipt" hidden>
+                    <h2 id="receipt-heading" tabindex="-1">心愿收好啦！</h2>
+                    <p class="wish-lead">约好啦，我们一起把它变成真的。</p>
+                    <blockquote id="saved-text"></blockquote>
+                    <p class="local-note" id="saved-date"></p>
+                    <button class="primary" id="edit-wish" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-pen"/></svg>改写心愿</button>
+                  </div>
+                </div>
+                <div class="pocket-scene" aria-hidden="true">
+                  <div class="pocket-art">
+                    <div class="pocket-back"></div>
+                    <div class="pocket-note"><span>给未来的我们</span><i></i><i></i><i></i></div>
+                    <div class="pocket-fold left-fold"></div>
+                    <div class="pocket-fold right-fold"></div>
+                    <div class="pocket-front"></div>
+                    <div class="heart-seal"><svg viewBox="0 0 24 24"><use href="#icon-heart"/></svg></div>
+                  </div>
+                  <span class="glint g-one"></span><span class="glint g-two"></span>
+                </div>
+              </div>
+              <div class="card-foot"><p class="sender"><em lang="en">From.</em> 手牵着手的我们 <span aria-hidden="true">♡</span></p><div class="air-label" aria-hidden="true"><i></i><span lang="en">AIR MAIL</span><i></i></div></div>
+            </section>
+          </div>
+        </div>
+        <nav class="steps" aria-label="贺卡页签">
+          <a href="#cover" data-step="cover" aria-current="step"><svg class="icon" aria-hidden="true"><use href="#icon-envelope"/></svg>信封</a>
+          <span class="step-line" aria-hidden="true"></span>
+          <a href="#letter" data-step="letter"><svg class="icon" aria-hidden="true"><use href="#icon-letter"/></svg>情书</a>
+          <span class="step-line" aria-hidden="true"></span>
+          <a href="#wish" data-step="wish"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>心愿</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>
