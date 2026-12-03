@@ -146,12 +146,10 @@
     -webkit-user-select: text;
     margin: 0 0 10px;
   }
-  .flow { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 14px; }
   .sheet .btns .btn { height: 44px; font-size: 15px; }
   .btn-close { background: #efe3cf; color: #6b5340; }
   .btn-close:active { background: #e6d6bc; }
   .photo-box { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
-  .photo-box[hidden] { display: none; }
   .photo-state { font-size: 13px; color: var(--muted); margin: 0; }
   .photo-state.ok { color: var(--leaf); }
   .photo-box .btn { width: 100%; }
@@ -177,13 +175,13 @@
 <body>
 <main class="page">
   <p class="label">✿ 看看别人送出的新春心意</p>
-  <h1 class="serif">写给朋友和爱的人</h1>
-  <p class="sub">点「查看」看成品，点「做同款」拿到那句话，把小事换成你们自己的</p>
+  <h1 class="serif">写给家人和朋友</h1>
+  <p class="sub">点「做同款」拿到那句话，把小事换成你们自己的；每张都可以带一张照片</p>
   <section class="grid" id="grid"></section>
   <section class="how">
     <div class="steps">
-      <div class="step"><div class="num">1</div>打开超级小爱<br>切到「专家模式」</div>
-      <div class="step"><div class="num">2</div>粘贴那句话<br>换成你们的小事</div>
+      <div class="step"><div class="num">1</div>点「做同款」<br>选一张照片</div>
+      <div class="step"><div class="num">2</div>改成你们的小事<br>点「直接生成」</div>
       <div class="step"><div class="num">3</div>等几分钟<br>贺卡就做好了</div>
     </div>
     <p class="caption">像小时候盼着过年一样，等几分钟就好。<br>退出 App 也会继续做，做好了会告诉你。</p>
@@ -196,18 +194,17 @@
     <h2 class="serif" id="sheetTitle"></h2>
     <p class="hint" id="hint"></p>
     <div class="prompt" id="prompt"></div>
-    <p class="flow">① 打开超级小爱，切到专家模式 → ② 粘贴这句话 → ③ 等几分钟，做好了会告诉你</p>
-    <div class="photo-box" id="photoBox" hidden>
-      <p class="photo-state" id="photoState">还没选照片</p>
-      <button class="btn btn-view" id="pick" type="button">从相册选一张妈妈的照片</button>
+    <div class="photo-box" id="photoBox">
+      <p class="photo-state" id="photoState">还没选照片（可选）</p>
+      <button class="btn btn-view" id="pick" type="button">从相册选一张照片</button>
       <div class="btns">
-        <button class="btn btn-view" id="fill" type="button">带图填入输入框</button>
-        <button class="btn btn-make" id="go" type="button">带图直接生成</button>
+        <button class="btn btn-view" id="fill" type="button">填入输入框</button>
+        <button class="btn btn-make" id="go" type="button">直接生成</button>
       </div>
     </div>
     <div class="btns">
       <button class="btn btn-close" id="close" type="button">关闭</button>
-      <button class="btn btn-make" id="copy" type="button">复制这句话</button>
+      <button class="btn btn-view" id="copy" type="button">复制这句话</button>
     </div>
   </div>
 </div>
@@ -245,18 +242,33 @@
 })();
 
 (function () {
-  var PROMPT = '帮我做一个像小时候过年贴的窗花一样的新年网页，送给我从小一起长大的发小阿杰。要有毛笔字、红纸剪的窗花和噼里啪啦的鞭炮。点开后写：「还记得那年除夕，我们俩偷偷点了一挂鞭炮，把隔壁家的大黄狗吓得满院子跑吗？二十年了，新年快乐。」';
-  var HINT = '复制下面这句话，到专家模式里粘贴发送。<br>把名字和那件小事换成你们自己的，祝福才是你的。';
-  var MOM_PROMPT = '用这张妈妈的照片给她做一张 H5 新年贺卡网页，配上祝福语';
-  var MOM_HINT = '先从相册选一张妈妈的照片。<br>「带图填入输入框」会把照片和这句话放进小爱输入框，你改完再发；「带图直接生成」会等照片传好后直接发送。';
+  var HINT = '把那件小事换成你们自己的，祝福才是你的。<br>可以先选一张你们的照片，小爱会把它做进贺卡里；不选也能做。';
+  var PHOTO_HINT = '先从相册选一张照片，小爱会把它做进贺卡里。';
   var CARDS = [
-    { tag: '网页', emoji: '🧨', bg: '#f6d6c8', title: '给多年好友', desc: '像小时候一起放鞭炮的那个除夕' },
-    { tag: '网页', emoji: '🏮', bg: '#f3d3d6', title: '给认识十年的闺蜜', desc: '一页装下你们一起过的十个新年' },
-    { tag: '图片', emoji: '🎆', bg: '#d6e0f0', title: '给异地的TA', desc: '画一张贺卡：隔着 1800 公里，也一起守岁' },
-    { tag: '网页 · 照片', emoji: '💐', bg: '#f5e6c8', title: '给妈妈', desc: '用妈妈的照片，做一张新年贺卡网页',
-      prompt: MOM_PROMPT, hint: MOM_HINT, photo: true }
+    { tag: '网页', emoji: '🏮', bg: '#f6d6c8', title: '给爸妈', desc: '今年除夕，我早点回家',
+      prompt: '帮我给爸妈做一个春节祝福网页，想对他们说：今年除夕，我早点回家。加上我们之间的一件小事：小时候每年除夕，一起守在电视前等零点。红色和金色为主，热点温暖，像亲手做的贺卡在他们眼前展开。' },
+    { tag: '网页', emoji: '🥟', bg: '#f5e6c8', title: '给奶奶', desc: '今年过年回去陪您包饺子',
+      prompt: '帮我给奶奶做一个春节祝福网页，想对她说：今年过年我一定回去陪您包饺子。加上一件小事：小时候每年大年三十，奶奶都会偷偷往我兜里塞一个红包。红色和暖黄为主，字要大，像奶奶亲手缝的红布袋慢慢打开。' },
+    { tag: '网页', emoji: '🍡', bg: '#f3d3d6', title: '给老公', desc: '新的一年少加点班',
+      prompt: '帮我给老公做一个春节祝福网页，想对他说：新的一年少加点班，多陪陪我和孩子。加上一件小事：去年除夕他加班回来，还给我带了一碗热的汤圆。暖红和金色为主，温柔不煽情，像一张夹着手写便签的贺卡。' },
+    { tag: '网页', emoji: '💌', bg: '#f7d9e3', title: '给女朋友', desc: '今年过年带你回家见爸妈',
+      prompt: '帮我给女朋友做一个春节祝福网页，想对她说：今年过年带你回我家见爸妈。加上一件小事：第一次约会你紧张得把奶茶倒在了我鞋上。红色和粉色为主，甜但不腻，像偷偷塞给她的情书。' },
+    { tag: '网页', emoji: '🍢', bg: '#f6dccf', title: '给闺蜜', desc: '我们每个月至少见一次',
+      prompt: '帮我给闺蜜做一个春节祝福网页，想对她说：新的一年，我们每个月至少见一次面。加上一件小事：大学时我们凌晨偷偷点过一份烧烤，被宿管阿姨抓包。红色和粉色为主，俏皮好玩，像手账贴纸风的贺卡。' },
+    { tag: '网页', emoji: '🎮', bg: '#e2ddd3', title: '给发小', desc: '今年过年必须聚一次',
+      prompt: '帮我给发小做一个春节祝福网页，想对他说：今年过年必须聚一次，我请客。加上一件小事：初中时我们翘课去网吧被班主任堵在门口。红黑金为主，幽默有梗，像一张损友之间的整蛊贺卡。' },
+    { tag: '网页', emoji: '🥛', bg: '#eee3cc', title: '给班主任', desc: '谢谢您当年没放弃我',
+      prompt: '帮我给高中班主任做一个春节祝福网页，想对老师说：今年我考上了理想的大学，谢谢您当年没放弃我。加上一件小事：晚自习时您悄悄在我桌上放了一杯热牛奶。红色和金色为主，庄重温暖，像一封手写的感谢信。' },
+    { tag: '网页', emoji: '📜', bg: '#ead6cf', title: '给领导', desc: '感谢这一年的信任和指导',
+      prompt: '帮我给领导做一个春节祝福网页，想说：感谢您这一年的信任和指导，新的一年我会继续努力。加上一件小事：项目最难的时候，您陪我们加班到深夜。深红和金色为主，稳重大气，像一封体面的新年信。' },
+    { tag: '网页', emoji: '🤝', bg: '#e6dcd0', title: '给重要客户', desc: '期待新的一年继续合作共赢',
+      prompt: '帮我给重要客户做一个春节祝福网页，想说：感谢您一直以来的信任，期待新的一年继续合作共赢。加上一件小事：去年项目紧急时，您主动给我们延长了交付时间。深红和金色为主，正式有温度，像一封专属的致谢信。' },
+    { tag: '照片贺卡', emoji: '👨‍👩‍👧', bg: '#f5e6c8', title: '全家福', desc: '一家人，又一年', photoRequired: true,
+      prompt: '用我上传的这张全家福，做一张会动的春节贺卡：红色窗花边框，灯笼轻轻摇，飘一点金色小光点。上面写「一家人，又一年」，下面写「2027 · 我们家给您拜年」。' },
+    { tag: '照片贺卡', emoji: '🐱', bg: '#f0e0cc', title: '替猫咪拜年', desc: '新的一年，也请多多投喂', photoRequired: true,
+      prompt: '用我上传的这张猫咪照片，做一张会动的拜年贺卡：给小咪戴上小红帽，怀里抱一个「福」字，身后挂两个红灯笼，飘一点金色小光点。以它的口吻写：「小咪给大家拜年啦！新的一年，也请多多投喂。」' }
   ];
-  var current = { prompt: PROMPT, imageUri: '' };
+  var current = { prompt: '', imageUri: '', photoRequired: false };
 
   var grid = document.getElementById('grid');
   var layer = document.getElementById('layer');
@@ -269,8 +281,7 @@
     card.innerHTML =
       '<div class="art"><span class="tag"></span><span class="emoji"></span></div>' +
       '<div class="body"><p class="title serif"></p><p class="desc"></p>' +
-      '<div class="btns"><button class="btn btn-view" type="button">查看</button>' +
-      '<button class="btn btn-make" type="button">做同款</button></div></div>';
+      '<div class="btns"><button class="btn btn-make" type="button">做同款</button></div></div>';
     card.querySelector('.art').style.background = c.bg;
     card.querySelector('.tag').textContent = c.tag;
     card.querySelector('.emoji').textContent = c.emoji;
@@ -280,26 +291,23 @@
     grid.appendChild(card);
   });
 
-  var photoBox = document.getElementById('photoBox');
   var photoState = document.getElementById('photoState');
 
   function setPhoto(uri) {
     current.imageUri = uri;
-    photoState.textContent = uri ? '已选好照片 ✓' : '还没选照片';
+    photoState.textContent = uri ? '已选好照片 ✓' :
+      (current.photoRequired ? '这张贺卡要用一张照片' : '还没选照片（可选）');
     photoState.classList.toggle('ok', !!uri);
   }
 
   function makeSame(c) {
-    current = { prompt: c.prompt || PROMPT, imageUri: '' };
+    current = { prompt: c.prompt, imageUri: '', photoRequired: !!c.photoRequired };
     document.getElementById('sheetTitle').textContent = '做同款：' + c.title;
-    document.getElementById('hint').innerHTML = c.hint || HINT;
+    document.getElementById('hint').innerHTML = c.photoRequired ? PHOTO_HINT : HINT;
     document.getElementById('prompt').textContent = current.prompt;
-    photoBox.hidden = !c.photo;
     setPhoto('');
     document.body.classList.add('locked');
     layer.classList.add('open');
-    if (c.photo) return;
-    try { window.xiaoaiPrefill(current.prompt); } catch (e) { console.warn('[guide] prefill threw', e); }
   }
 
   function pickPhoto() {
@@ -310,11 +318,12 @@
     }
   }
 
-  function sendWithPhoto(autoSend) {
-    if (!current.imageUri) { toast('先选一张照片'); return; }
+  function send(autoSend) {
+    if (current.photoRequired && !current.imageUri) { toast('先选一张照片'); return; }
     var ok = false;
     try {
-      ok = window.xiaoaiPrefill(current.prompt, 'blessing_guide_h5_photo',
+      ok = window.xiaoaiPrefill(current.prompt,
+        current.imageUri ? 'blessing_guide_h5_photo' : 'blessing_guide_h5',
         { imageUri: current.imageUri, autoSend: autoSend });
     } catch (e) { console.warn('[guide] prefill threw', e); }
     if (!ok) toast('请在超级小爱里打开这个页面');
@@ -363,8 +372,8 @@
   document.getElementById('mask').addEventListener('click', closeSheet);
   document.getElementById('copy').addEventListener('click', copyPrompt);
   document.getElementById('pick').addEventListener('click', pickPhoto);
-  document.getElementById('fill').addEventListener('click', function () { sendWithPhoto(false); });
-  document.getElementById('go').addEventListener('click', function () { sendWithPhoto(true); });
+  document.getElementById('fill').addEventListener('click', function () { send(false); });
+  document.getElementById('go').addEventListener('click', function () { send(true); });
 })();
 </script>
 </body>
