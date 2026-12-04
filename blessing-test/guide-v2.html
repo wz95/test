@@ -13,7 +13,7 @@
     --brick-dark: #962e21;
     --leaf: #5b7a4a;
     --line: #c9b49a;
-    --sheet: #fbf6ee;
+    --cream: #f8eedd;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; }
@@ -29,134 +29,101 @@
     font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  body.locked { overflow: hidden; }
   .serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; }
   .page {
-    padding: calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+    padding: calc(24px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
     max-width: 480px;
     margin: 0 auto;
   }
-  .label { color: var(--leaf); font-size: 13px; letter-spacing: .5px; margin: 0 0 8px; }
-  h1 { font-size: 24px; font-weight: 700; margin: 0 0 8px; letter-spacing: 1px; }
-  .sub { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 18px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card {
+  .label { color: var(--brick); font-size: 14px; letter-spacing: .5px; margin: 0 0 10px; }
+  h1 { font-size: 21px; font-weight: 800; margin: 0 0 8px; letter-spacing: .5px; line-height: 1.4; }
+  .sub { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 16px; }
+  .panel {
     background: #fff;
     border-radius: 14px;
     box-shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 4px 14px rgba(60, 40, 20, .07);
-    overflow: hidden;
+    padding: 18px 16px 18px;
+  }
+  .step { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .step + .upload, .step + .chips, .step + textarea { margin-bottom: 18px; }
+  .upload {
     display: flex;
     flex-direction: column;
-  }
-  .art {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 56px;
-    margin: 8px 8px 0;
-    border-radius: 10px;
+    width: 100%;
+    min-height: 176px;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+    font-family: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 20px 12px;
   }
-  .tag {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgba(43, 33, 26, .88);
+  .upload:active { background: #f2e4cc; }
+  .plus {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--brick);
     color: #fff;
-    font-size: 11px;
-    line-height: 1;
-    padding: 5px 8px;
-    border-radius: 999px;
+    font-size: 30px;
+    line-height: 50px;
+    font-weight: 300;
+    margin-bottom: 12px;
   }
-  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; }
-  .title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
-  .desc { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 12px; flex: 1; }
-  .btns { display: flex; gap: 8px; }
-  .btn {
-    flex: 1;
-    height: 36px;
+  .upload.ok .plus { background: var(--leaf); font-size: 26px; }
+  .up-title { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  .up-sub { font-size: 12px; color: var(--muted); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    height: 34px;
+    padding: 0 14px;
     border-radius: 999px;
+    border: 1px solid #d9c6ad;
+    background: #fff;
+    color: var(--ink);
     font-size: 14px;
-    font-weight: 600;
-    border: 1px solid transparent;
     font-family: inherit;
     cursor: pointer;
   }
-  .btn:active { transform: scale(.97); }
-  .btn-view { background: #fff; color: var(--ink); border-color: #b9a58d; }
-  .btn-view:active { background: #f4ece1; }
-  .btn-make { background: var(--brick); color: #fff; }
-  .btn-make:active { background: var(--brick-dark); }
-  .how {
-    margin-top: 18px;
-    background: #fbf4e8;
-    border: 1.5px dashed var(--line);
-    border-radius: 14px;
-    padding: 16px 10px 14px;
+  .chip.on { background: var(--brick); border-color: var(--brick); color: #fff; font-weight: 600; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 132px;
+    resize: vertical;
+    border: 1px solid #e6d5bd;
+    border-radius: 10px;
+    background: var(--cream);
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
   }
-  .steps { display: flex; justify-content: space-between; }
-  .step { flex: 1; text-align: center; font-size: 12px; line-height: 1.55; color: var(--ink); }
-  .num {
-    width: 26px;
-    height: 26px;
-    margin: 0 auto 6px;
-    border: 1.5px solid var(--brick);
-    color: var(--brick);
-    border-radius: 50%;
-    font-size: 13px;
-    line-height: 23px;
-    font-weight: 600;
+  textarea:focus { outline: 2px solid rgba(178, 58, 43, .25); }
+  .note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0 0 14px; }
+  .note a { color: var(--brick); text-decoration: none; }
+  .send {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brick);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
   }
-  .caption { margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.7; }
-  .mask {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, .45);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease;
-    z-index: 10;
-  }
-  .sheet {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-width: 480px;
-    margin: 0 auto;
-    background: var(--sheet);
-    border-radius: 18px 18px 0 0;
-    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
-    transform: translateY(105%);
-    transition: transform .25s ease;
-    z-index: 11;
-  }
-  .open .mask { opacity: 1; pointer-events: auto; }
-  .open .sheet { transform: translateY(0); }
-  .sheet h2 { font-size: 20px; margin: 0 0 6px; }
-  .hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 12px; }
-  .prompt {
-    background: #fff;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 15px;
-    line-height: 1.7;
-    user-select: text;
-    -webkit-user-select: text;
-    margin: 0 0 10px;
-  }
-  .sheet .btns .btn { height: 44px; font-size: 15px; }
-  .btn-close { background: #efe3cf; color: #6b5340; }
-  .btn-close:active { background: #e6d6bc; }
-  .photo-box { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
-  .photo-state { font-size: 13px; color: var(--muted); margin: 0; }
-  .photo-state.ok { color: var(--leaf); }
-  .photo-box > .btn { width: 100%; flex: none; height: 44px; font-size: 15px; }
+  .send:active { background: var(--brick-dark); transform: scale(.98); }
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(220px + env(safe-area-inset-bottom));
+    bottom: calc(120px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     background: rgba(43, 33, 26, .92);
     color: #fff;
@@ -174,40 +141,24 @@
 </head>
 <body>
 <main class="page">
-  <p class="label">✿ 看看别人送出的新春心意</p>
-  <h1 class="serif">写给家人和朋友</h1>
-  <p class="sub">点「做同款」拿到那句话，可以直接用，也可以改成你想说的；每张都可以带一张照片</p>
-  <section class="grid" id="grid"></section>
-  <section class="how">
-    <div class="steps">
-      <div class="step"><div class="num">1</div>点「做同款」<br>选一张照片</div>
-      <div class="step"><div class="num">2</div>改成你想说的话<br>点「直接生成」</div>
-      <div class="step"><div class="num">3</div>等几分钟<br>贺卡就做好了</div>
-    </div>
-    <p class="caption">像小时候盼着过年一样，等几分钟就好。<br>退出 App 也会继续做，做好了会告诉你。</p>
+  <p class="label">❖ 照片贺卡</p>
+  <h1 class="serif">一张照片，做一张会动的拜年贺卡</h1>
+  <p class="sub">上传一张全家福、合照或毛孩子的照片，选个风格，点发送，小爱帮你做好</p>
+  <section class="panel">
+    <p class="step">① 上传 1 张照片</p>
+    <button class="upload" id="upload" type="button">
+      <span class="plus" id="plus">+</span>
+      <span class="up-title" id="upTitle">点击上传照片</span>
+      <span class="up-sub" id="upSub">支持 jpg / png，建议人脸清晰</span>
+    </button>
+    <p class="step">② 选一个风格</p>
+    <div class="chips" id="chips"></div>
+    <p class="step">③ 建议提示词（可以改成你们的话）</p>
+    <textarea id="prompt" aria-label="提示词"></textarea>
+    <p class="note">照片里有家人朋友的话，请先问问 TA 愿不愿意。上传的照片只用于生成这张贺卡，查看<a href="https://privacy.mi.com/xiaomihyperxiaoai/zh_CN/">隐私政策</a>。</p>
+    <button class="send" id="send" type="button">发送，让小爱做贺卡</button>
   </section>
 </main>
-
-<div id="layer">
-  <div class="mask" id="mask"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <h2 class="serif" id="sheetTitle"></h2>
-    <p class="hint" id="hint"></p>
-    <div class="prompt" id="prompt"></div>
-    <div class="photo-box" id="photoBox">
-      <p class="photo-state" id="photoState">还没选照片（可选）</p>
-      <button class="btn btn-view" id="pick" type="button">从相册选一张照片</button>
-      <div class="btns">
-        <button class="btn btn-view" id="fill" type="button">填入输入框</button>
-        <button class="btn btn-make" id="go" type="button">直接生成</button>
-      </div>
-    </div>
-    <div class="btns">
-      <button class="btn btn-close" id="close" type="button">关闭</button>
-      <button class="btn btn-view" id="copy" type="button">复制这句话</button>
-    </div>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -242,99 +193,46 @@
 })();
 
 (function () {
-  var HINT = '可以直接用，也可以改成你想说的话。<br>先选一张照片，小爱会把它做进贺卡里；不选也能做。';
-  var PHOTO_HINT = '先从相册选一张照片，小爱会把它做进贺卡里。';
-  var CARDS = [
-    { tag: '网页 · 照片', emoji: '💐', bg: '#f5e6c8', title: '给妈妈', desc: '用妈妈的照片，做一张新年贺卡网页', photoRequired: true,
-      prompt: '用这张妈妈的照片给她做一张 H5 新年贺卡网页，配上祝福语',
-      hint: '先从相册选一张妈妈的照片，小爱会把它做进贺卡里。' },
-    { tag: '网页', emoji: '🏮', bg: '#f6d6c8', title: '给家人', desc: '新年快乐，岁岁安康',
-      prompt: '春节到了，帮我做一个祝福h5给家人，要求精美有趣，祝福他们新年快乐，岁岁安康' },
-    { tag: '网页', emoji: '🥟', bg: '#f3e2c8', title: '给爷爷奶奶', desc: '字要大，祝健康长寿',
-      prompt: '春节快到了，帮我做一个祝福 H5 给爷爷奶奶，字要大、简单好看，祝他们健康长寿，笑口常开。' },
-    { tag: '网页', emoji: '🍡', bg: '#f3d3d6', title: '给老婆', desc: '谢谢你这一年的辛苦',
-      prompt: '春节到了，帮我做一个祝福 H5 给老婆，要求温馨浪漫，祝她新年快乐，感谢她这一年的辛苦。' },
-    { tag: '网页', emoji: '💌', bg: '#f7d9e3', title: '给女朋友', desc: '甜甜的，我们一起变好',
-      prompt: '新年到了，帮我做一个祝福 H5 给女朋友，要求甜甜的，可爱一点，祝她新年快乐，我们一起变好。' },
-    { tag: '网页', emoji: '🍢', bg: '#f6dccf', title: '给闺蜜', desc: '祝她暴富变美',
-      prompt: '春节到了，帮我做一个祝福 H5 给闺蜜，要求俏皮可爱，祝她暴富变美，新年快乐。' },
-    { tag: '网页', emoji: '🎮', bg: '#e2ddd3', title: '给兄弟', desc: '有梗一点，发财脱单',
-      prompt: '春节到了，帮我做一个祝福 H5 给兄弟，要求搞笑一点、有梗，祝他发财脱单，新年快乐。' },
-    { tag: '网页', emoji: '📖', bg: '#eee3cc', title: '给老师', desc: '桃李满天下',
-      prompt: '春节到了，帮我做一个祝福 H5 给老师，要求尊敬真诚，祝老师身体健康，桃李满天下。' },
-    { tag: '网页', emoji: '📜', bg: '#ead6cf', title: '给领导', desc: '事业蒸蒸日上',
-      prompt: '春节到了，帮我做一个祝福 H5 给领导，要求得体大方，祝领导新年快乐，事业蒸蒸日上。' },
-    { tag: '网页', emoji: '🤝', bg: '#e6dcd0', title: '给客户', desc: '感谢合作与信任',
-      prompt: '春节到了，帮我做一个祝福 H5 给客户，要求正式得体，感谢合作与信任，祝新年顺利。' },
-    { tag: '照片贺卡', emoji: '👨‍👩‍👧', bg: '#f5e6c8', title: '全家福', desc: '一家人，又一年', photoRequired: true,
+  var STYLES = [
+    { name: '父母',
+      prompt: '帮我给爸妈做一个春节祝福网页，想对他们说：今年除夕，我早点回家。加上我们之间的一件小事：小时候每年除夕，一起守在电视前等零点。红色和金色为主，热点温暖，像亲手做的贺卡在他们眼前展开。' },
+    { name: '全家福',
       prompt: '用我上传的这张全家福，做一张会动的春节贺卡：红色窗花边框，灯笼轻轻摇，飘一点金色小光点。上面写「一家人，又一年」，下面写「2027 · 我们家给您拜年」。' },
-    { tag: '照片贺卡', emoji: '🐱', bg: '#f0e0cc', title: '替猫咪拜年', desc: '新的一年，也请多多投喂', photoRequired: true,
-      prompt: '用我上传的这张猫咪照片，做一张会动的拜年贺卡：给小咪戴上小红帽，怀里抱一个「福」字，身后挂两个红灯笼，飘一点金色小光点。以它的口吻写：「小咪给大家拜年啦！新的一年，也请多多投喂。」' }
+    { name: '毛孩子',
+      prompt: '用我上传的这张毛孩子照片，做一张会动的春节贺卡：红色小围巾和小福字，雪花慢慢飘，旁边放几颗小鞭炮贴纸。上面写「毛孩子也来拜年啦」，下面写「2027 · 旺旺大吉」。' },
+    { name: '情侣合照',
+      prompt: '用我上传的这张合照，做一张会动的春节贺卡：暖红色背景，两盏小灯笼轻轻碰在一起，飘一点金色小光点。上面写「新的一年，还是我们」，下面写「2027 · 一起过年」。' },
+    { name: '和老朋友',
+      prompt: '用我上传的这张和老朋友的合照，做一张会动的春节贺卡：复古胶片边框，烟花在背后慢慢绽开。上面写「老朋友，新年好」，下面写「2027 · 常联系」。' }
   ];
-  var current = { prompt: '', imageUri: '', photoRequired: false };
-
-  var grid = document.getElementById('grid');
-  var layer = document.getElementById('layer');
+  var imageUri = '';
+  var chipsEl = document.getElementById('chips');
+  var promptEl = document.getElementById('prompt');
+  var uploadEl = document.getElementById('upload');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
 
-  CARDS.forEach(function (c) {
-    var card = document.createElement('article');
-    card.className = 'card';
-    card.innerHTML =
-      '<div class="art"><span class="tag"></span><span class="emoji"></span></div>' +
-      '<div class="body"><p class="title serif"></p><p class="desc"></p>' +
-      '<div class="btns"><button class="btn btn-make" type="button">做同款</button></div></div>';
-    card.querySelector('.art').style.background = c.bg;
-    card.querySelector('.tag').textContent = c.tag;
-    card.querySelector('.emoji').textContent = c.emoji;
-    card.querySelector('.title').textContent = c.title;
-    card.querySelector('.desc').textContent = c.desc;
-    card.querySelector('.btn-make').addEventListener('click', function () { makeSame(c); });
-    grid.appendChild(card);
-  });
+  function selectStyle(i) {
+    Array.prototype.forEach.call(chipsEl.children, function (c, j) { c.classList.toggle('on', j === i); });
+    promptEl.value = STYLES[i].prompt;
+  }
 
-  var photoState = document.getElementById('photoState');
+  STYLES.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = s.name;
+    b.addEventListener('click', function () { selectStyle(i); });
+    chipsEl.appendChild(b);
+  });
+  selectStyle(0);
 
   function setPhoto(uri) {
-    current.imageUri = uri;
-    photoState.textContent = uri ? '已选好照片 ✓' :
-      (current.photoRequired ? '这张贺卡要用一张照片' : '还没选照片（可选）');
-    photoState.classList.toggle('ok', !!uri);
-  }
-
-  function makeSame(c) {
-    current = { prompt: c.prompt, imageUri: '', photoRequired: !!c.photoRequired };
-    document.getElementById('sheetTitle').textContent = '做同款：' + c.title;
-    document.getElementById('hint').innerHTML = c.hint || (c.photoRequired ? PHOTO_HINT : HINT);
-    document.getElementById('prompt').textContent = current.prompt;
-    setPhoto('');
-    document.body.classList.add('locked');
-    layer.classList.add('open');
-  }
-
-  function pickPhoto() {
-    if (!window.xiaoaiPickImage(function (uri) {
-      if (uri) setPhoto(uri); else toast('没有选到照片');
-    })) {
-      toast('请在超级小爱里打开这个页面');
-    }
-  }
-
-  function send(autoSend) {
-    if (current.photoRequired && !current.imageUri) { toast('先选一张照片'); return; }
-    var ok = false;
-    try {
-      ok = window.xiaoaiPrefill(current.prompt,
-        current.imageUri ? 'blessing_guide_h5_photo' : 'blessing_guide_h5',
-        { imageUri: current.imageUri, autoSend: autoSend });
-    } catch (e) { console.warn('[guide] prefill threw', e); }
-    if (!ok) toast('请在超级小爱里打开这个页面');
-  }
-
-  function closeSheet() {
-    layer.classList.remove('open');
-    document.body.classList.remove('locked');
+    imageUri = uri;
+    uploadEl.classList.toggle('ok', !!uri);
+    document.getElementById('plus').textContent = uri ? '✓' : '+';
+    document.getElementById('upTitle').textContent = uri ? '已选好 1 张照片' : '点击上传照片';
+    document.getElementById('upSub').textContent = uri ? '点击重新选择' : '支持 jpg / png，建议人脸清晰';
   }
 
   function toast(text) {
@@ -344,39 +242,24 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
   }
 
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyPrompt() {
-    var done = function () { toast('已复制，去专家模式里粘贴吧'); };
-    var fallback = function () {
-      if (legacyCopy(current.prompt)) done(); else toast('复制失败，请长按上面的文字手动复制');
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(current.prompt).then(done, fallback);
-    } else {
-      fallback();
+  uploadEl.addEventListener('click', function () {
+    if (!window.xiaoaiPickImage(function (uri) {
+      if (uri) setPhoto(uri); else if (!imageUri) toast('没有选到照片');
+    })) {
+      toast('请在超级小爱里打开这个页面');
     }
-  }
+  });
 
-  document.getElementById('close').addEventListener('click', closeSheet);
-  document.getElementById('mask').addEventListener('click', closeSheet);
-  document.getElementById('copy').addEventListener('click', copyPrompt);
-  document.getElementById('pick').addEventListener('click', pickPhoto);
-  document.getElementById('fill').addEventListener('click', function () { send(false); });
-  document.getElementById('go').addEventListener('click', function () { send(true); });
+  document.getElementById('send').addEventListener('click', function () {
+    if (!imageUri) { toast('先上传一张照片'); return; }
+    var text = promptEl.value.trim();
+    if (!text) { toast('先写一句想说的话'); return; }
+    var ok = false;
+    try {
+      ok = window.xiaoaiPrefill(text, 'blessing_guide_h5_photo', { imageUri: imageUri, autoSend: true });
+    } catch (e) { console.warn('[guide] prefill threw', e); }
+    if (!ok) toast('请在超级小爱里打开这个页面');
+  });
 })();
 </script>
 </body>
