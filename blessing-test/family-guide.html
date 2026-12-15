@@ -144,6 +144,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
       'B.' + EXTRA + 'AUTO_SEND=' + (autoSend ? 'true' : 'false') + ';' +
       'i.' + EXTRA + 'PROTOCOL_VERSION=1;end';
     handedOff = true;
+    if (hasBridge()) window.xiaoai_activity.engine('handOffPickedImages', uris, ['__fgNoop', '__fgNoop']);
     window.xiaoai.engine('startService', intent, ['__fgSendErr', '__fgNoop']);
     setStatus(autoSend ? '已交给小爱，照片上传完就会开始生成' : '已填入小爱输入框', 'ok');
   }
