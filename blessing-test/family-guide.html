@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 新春全家福</title>
+<style>
+:root{--ink:#1f2329;--muted:#646a73;--line:#e4e6ea;--brand:#c0392b;--brand-ink:#9e2f23;--wash:#fbeeec;--bg:#f7f5f2;--panel:#fff;--ok:#2e7d32}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.6 -apple-system,"PingFang SC","MiSans","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:4px 0 6px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+section{background:var(--panel);border-radius:14px;padding:16px;margin-bottom:14px}h2{font-size:17px;margin:0 0 10px}
+.hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+button{font:inherit;border:0;border-radius:10px;min-height:44px;padding:10px 16px;cursor:pointer;background:#eef0f2;color:var(--ink)}
+button.primary{background:var(--brand);color:#fff;font-weight:600}button.primary:active{background:var(--brand-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.cell{background:#faf9f7;border-radius:10px;padding:6px}.cell img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.cell .no{font-size:12px;color:var(--muted);margin:4px 0 2px}.cell input{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px}
+.cell .move{display:flex;gap:4px;margin-top:4px}.cell .move button{flex:1;min-height:32px;padding:2px 0;font-size:14px}
+.styles{display:flex;gap:8px;flex-wrap:wrap}.styles label{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;background:#f2f3f5;font-size:15px}
+.styles input{accent-color:var(--brand)}
+.preview{background:var(--wash);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row button{flex:1;min-width:140px}
+.status{font-size:14px;color:var(--muted);margin-top:10px;min-height:22px}.status.ok{color:var(--ok)}.status.err{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>AI 新春全家福</h1>
+<p class="sub">选 1～9 张家人的照片，排好顺序、写上称呼，小爱会把大家合成一张同框的新春全家福。</p>
+
+<section>
+  <h2>1. 选家人照片</h2>
+  <div class="row" style="margin-top:0"><button class="primary" id="pick" type="button">从相册选照片（最多 9 张）</button></div>
+  <p class="hint">选完后可以调整顺序：图号就是小爱认人的顺序。</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <h2>2. 选风格</h2>
+  <div class="styles" id="styles">
+    <label><input type="radio" name="style" value="温馨的" checked> 温馨</label>
+    <label><input type="radio" name="style" value="杂志风的"> 杂志风</label>
+    <label><input type="radio" name="style" value="民国风的"> 民国风</label>
+  </div>
+  <div class="styles" style="margin-top:8px" id="ratios">
+    <label><input type="radio" name="ratio" value="" checked> 方图</label>
+    <label><input type="radio" name="ratio" value="3:4的竖图"> 3:4 竖图</label>
+    <label><input type="radio" name="ratio" value="16:9的横图"> 16:9 横图</label>
+  </div>
+  <div class="preview" id="preview">先选照片</div>
+</section>
+
+<section>
+  <h2>3. 交给小爱</h2>
+  <div class="row">
+    <button id="fill" type="button" disabled>填入输入框</button>
+    <button class="primary" id="go" type="button" disabled>直接生成</button>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+
+<script>
+(function () {
+  var ACTION = 'com.xiaomi.voiceassistant.action.PREFILL_EXPERT_INPUT';
+  var SERVICE = 'com.miui.voiceassist/com.xiaomi.voiceassistant.SpeechQueryService';
+  var EXTRA = 'com.xiaomi.voiceassistant.extra.';
+  var DEFAULT_ROLES = ['爷爷', '奶奶', '爸爸', '妈妈', '孩子', '姑姑', '姑父', '表哥', '小妹妹'];
+  var photos = [];
+  var handedOff = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var hasBridge = function () { return window.xiaoai_activity && typeof window.xiaoai_activity.engine === 'function'; };
+
+  function setStatus(text, kind) { var el = $('status'); el.textContent = text; el.className = 'status' + (kind ? ' ' + kind : ''); }
+
+  function utterance() {
+    if (!photos.length) return '';
+    var style = document.querySelector('input[name=style]:checked').value;
+    var ratio = document.querySelector('input[name=ratio]:checked').value;
+    var who = photos.map(function (p, i) { return '第' + (i + 1) + '张' + (p.role.trim() || '家人'); }).join('，');
+    return '这' + photos.length + '张是我们家人：' + who + '。帮我生成一张' + style + '新春全家福' +
+      (ratio ? '，做成' + ratio : '') + '，' + photos.length + '个人同框，再配一段团圆寄语。';
+  }
+
+  function render() {
+    $('grid').innerHTML = photos.map(function (p, i) {
+      return '<div class="cell"><img alt="图' + (i + 1) + '" src="data:image/jpeg;base64,' + p.thumb + '">' +
+        '<div class="no">图' + (i + 1) + '</div><input data-i="' + i + '" value="' + esc(p.role) + '" aria-label="图' + (i + 1) + '是谁">' +
+        '<div class="move"><button type="button" data-up="' + i + '" aria-label="图' + (i + 1) + '前移"' + (i ? '' : ' disabled') + '>←</button>' +
+        '<button type="button" data-down="' + i + '" aria-label="图' + (i + 1) + '后移"' + (i < photos.length - 1 ? '' : ' disabled') + '>→</button></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (el) {
+      el.oninput = function () { photos[+el.dataset.i].role = el.value; updatePreview(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-up],[data-down]'), function (el) {
+      el.onclick = function () {
+        var i = +(el.dataset.up || el.dataset.down), j = el.dataset.up ? i - 1 : i + 1;
+        var t = photos[i]; photos[i] = photos[j]; photos[j] = t; render();
+      };
+    });
+    updatePreview();
+  }
+
+  function updatePreview() {
+    var text = utterance();
+    $('preview').textContent = text || '先选照片';
+    $('fill').disabled = $('go').disabled = !text;
+  }
+
+  function discard(list) {
+    if (!list.length || !hasBridge()) return;
+    window.xiaoai_activity.engine('discardPickedImages', JSON.stringify(list.map(function (p) { return p.uri; })), ['__fgNoop', '__fgNoop']);
+  }
+
+  window.__fgNoop = function () {};
+  window.__fgPickErr = function (e) { setStatus('选图失败：' + e, 'err'); };
+  window.__fgPickOk = function (r) {
+    var list = [];
+    try { list = JSON.parse(typeof r === 'string' ? r : JSON.stringify(r)); } catch (e) { list = []; }
+    if (!list.length) { setStatus('没有选到照片'); return; }
+    discard(photos);
+    photos = list.map(function (p, i) { return { uri: p.uri, thumb: p.thumb, role: DEFAULT_ROLES[i] || '家人' }; });
+    setStatus('已选 ' + photos.length + ' 张，可以调整顺序和称呼', 'ok');
+    render();
+  };
+
+  $('pick').onclick = function () {
+    if (!hasBridge()) { setStatus('请在超级小爱里打开这个页面', 'err'); return; }
+    window.xiaoai_activity.engine('pickImagesForPrefill', JSON.stringify({ max: 9 }), ['__fgPickErr', '__fgPickOk']);
+  };
+
+  function handOff(autoSend) {
+    var text = utterance();
+    if (!text) return;
+    if (!window.xiaoai || typeof window.xiaoai.engine !== 'function') { setStatus('请在超级小爱里打开这个页面', 'err'); return; }
+    var requestId = 'family_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+    var uris = JSON.stringify(photos.map(function (p) { return p.uri; }));
+    var intent = 'intent:#Intent;action=' + ACTION + ';component=' + SERVICE + ';' +
+      'S.' + EXTRA + 'INPUT_TEXT=' + encodeURIComponent(text) + ';' +
+      'S.' + EXTRA + 'SOURCE=family_guide_h5;' +
+      'S.' + EXTRA + 'REQUEST_ID=' + requestId + ';' +
+      'S.' + EXTRA + 'IMAGE_URIS_JSON=' + encodeURIComponent(uris) + ';' +
+      'B.' + EXTRA + 'AUTO_SEND=' + (autoSend ? 'true' : 'false') + ';' +
+      'i.' + EXTRA + 'PROTOCOL_VERSION=1;end';
+    handedOff = true;
+    window.xiaoai.engine('startService', intent, ['__fgSendErr', '__fgNoop']);
+    setStatus(autoSend ? '已交给小爱，照片上传完就会开始生成' : '已填入小爱输入框', 'ok');
+  }
+  window.__fgSendErr = function (e) { handedOff = false; setStatus('交给小爱失败：' + e, 'err'); };
+
+  $('fill').onclick = function () { handOff(false); };
+  $('go').onclick = function () { handOff(true); };
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=style],input[name=ratio]'), function (el) { el.onchange = updatePreview; });
+  window.addEventListener('pagehide', function () { if (!handedOff) discard(photos); });
+})();
+</script>
+</body>
+</html>
